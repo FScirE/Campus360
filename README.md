@@ -2,13 +2,12 @@
 
 ## Introduction
 
-TODO: Add brief introduction to the apps goal.
+Campus 360 is an Android specific app, built for people attending campus, either be it as a student or a lecturer. The apps main focus is to give user's the ability to navigate campus easier. 
 
 TODO: Add one or more screenshots of the app, when you finalized the UI.
 
 ## Architecture Overview
-
-TODO: Add simple diagram that explains the architecture.
+<img width="669" height="551" alt="Skärmbild 2025-11-25 114753" src="https://github.com/user-attachments/assets/6a79a72e-3717-4188-b25d-89abdc5bd9af" />
 
 ## User Stories
 
