@@ -64,4 +64,4 @@ TODO: Explain how to run the app on device or emulator.
 
 ## License
 
-TODO: Add license and copyright notice. If you are not sure which license you should chose, have a look at [Choose a License](https://choosealicense.com).
+This project is licensed under the MIT License. See the [LICENSE](./LICENSE) file for details.
