@@ -50,7 +50,12 @@ Use
 
 ### Build
 
-TODO: Explain how the whole app can be build as an APK.
+#### Build Debug APK:
+
+```sh 
+./gradlew assembleDebug
+```
+The APK file will be found in <b>./app/build/outputs/apk/debug</b>
 
 ### Test
 
@@ -60,7 +65,15 @@ TODO: Explain how the whole app can be build as an APK.
 
 ### Run
 
-TODO: Explain how to run the app on device or emulator.
+#### Add Virtual Device:
+1. Open Device Manager (3rd button on the right navbar)
+2. Press the "Add a new device" button in Device Manager
+3. Choose a device and follow the steps
+
+#### Run App on Virtual Device:
+1. Open Device Manager
+2. Start your virtual device
+3. Run app (Green play button on top bar)
 
 ## License
 
