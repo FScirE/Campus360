@@ -12,7 +12,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.runtime.getValue
+import androidx.navigation.compose.currentBackStackEntryAsState
 
+@Preview
 @Composable
 fun MainScreen() {
     val navController = rememberNavController()
@@ -38,21 +42,26 @@ fun MainScreen() {
 
 @Composable
 fun BottomNavBar(navController: NavController) {
-    NavigationBar {
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = navBackStackEntry?.destination?.route
+
+    NavigationBar (
+        containerColor = MaterialTheme.colorScheme.primaryContainer
+    ) {
         NavigationBarItem(
-            selected = false,
+            selected = (currentRoute == Screens.OVERVIEW),
             onClick = { navController.navigate(Screens.OVERVIEW) },
             icon = { Icon(Icons.Default.Place, contentDescription = null) },
             label = { Text("Overview") }
         )
         NavigationBarItem(
-            selected = true,
+            selected = (currentRoute == Screens.SEARCH),
             onClick = { navController.navigate(Screens.SEARCH) },
             icon = { Icon(Icons.Default.Search, contentDescription = null) },
             label = { Text("Search") }
         )
         NavigationBarItem(
-            selected = false,
+            selected = (currentRoute == Screens.HISTORY),
             onClick = { navController.navigate(Screens.HISTORY) },
             icon = { Icon(Icons.Default.Refresh, contentDescription = null) },
             label = { Text("History") }
