@@ -1,5 +1,7 @@
 # Campus360
 
+[![Android CI](https://github.com/bth-dipt-pa1469/h25-team17-campus360/actions/workflows/android.yml/badge.svg)](https://github.com/bth-dipt-pa1469/h25-team17-campus360/actions/workflows/android.yml)
+
 ## Introduction
 
 Campus 360 is an Android specific app, built for people attending campus, either be it as a student or a lecturer. The apps main focus is to give user's the ability to navigate campus easier. 
@@ -7,7 +9,8 @@ Campus 360 is an Android specific app, built for people attending campus, either
 TODO: Add one or more screenshots of the app, when you finalized the UI.
 
 ## Architecture Overview
-<img width="669" height="551" alt="Skärmbild 2025-11-25 114753" src="https://github.com/user-attachments/assets/6a79a72e-3717-4188-b25d-89abdc5bd9af" />
+
+<img width="600" height="600" alt="Context diagram" src="https://github.com/user-attachments/assets/7d6368f0-00e5-447e-9aed-45dfab34d8a8" />
 
 ## User Stories
 
