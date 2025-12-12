@@ -24,6 +24,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
 @Preview
 @Composable
 fun OverviewScreen() {
@@ -48,7 +50,7 @@ fun OverviewScreen() {
                     contentScale = ContentScale.Crop
                 )
                 Button(
-                    onClick = { /*TODO*/ },
+                    onClick = { /*Rooms for J*/ },
                     modifier = Modifier
                         .offset(x = 97.dp, y = 130.dp)
                         .size(18.dp),
@@ -58,11 +60,12 @@ fun OverviewScreen() {
                     Text(
                         "J",
                         color = Color.Black,
-                        textAlign = TextAlign.Center
+                        textAlign = TextAlign.Center,
+                        fontSize = 10.sp
                     )
                 }
                 Button(
-                    onClick = { /*TODO*/ },
+                    onClick = { /*Rooms for G*/ },
                     modifier = Modifier
                         .offset(x = 170.dp, y = 275.dp)
                         .size(18.dp),
@@ -72,11 +75,12 @@ fun OverviewScreen() {
                     Text(
                         "G",
                         color = Color.Black,
-                        textAlign = TextAlign.Center
+                        textAlign = TextAlign.Center,
+                        fontSize = 10.sp
                     )
                 }
                 Button(
-                    onClick = { /*TODO*/ },
+                    onClick = { /*Rooms for H*/ },
                     modifier = Modifier
                         .offset(x = 130.dp, y = 210.dp)
                         .size(18.dp),
@@ -86,11 +90,12 @@ fun OverviewScreen() {
                     Text(
                         "H",
                         color = Color.Black,
-                        textAlign = TextAlign.Center
+                        textAlign = TextAlign.Center,
+                        fontSize = 10.sp
                     )
                 }
             }
         }
-        androidx.compose.material3.Text("Overview")
+        androidx.compose.material3.Text("Select a building to view rooms", fontSize = 10.sp)
     }
 }
