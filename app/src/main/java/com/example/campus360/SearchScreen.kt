@@ -16,6 +16,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -50,7 +51,7 @@ fun HeaderSection() {
         modifier = Modifier
             .fillMaxWidth()
             .fillMaxHeight(0.35f)
-            .background(Color(0xff0055a5)) // Use color theme later
+            .background(MaterialTheme.colorScheme.primary)
     ) {
         Icon(
             imageVector = Icons.Default.LocationOn,
