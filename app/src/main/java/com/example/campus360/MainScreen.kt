@@ -1,0 +1,90 @@
+package com.example.campus360
+
+import androidx.compose.runtime.Composable
+import androidx.navigation.compose.composable
+import androidx.compose.material3.*
+import androidx.navigation.NavController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.rememberNavController
+import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Place
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.runtime.getValue
+import androidx.navigation.compose.currentBackStackEntryAsState
+
+@Preview
+@Composable
+fun MainScreen() {
+    val navController = rememberNavController()
+    Scaffold(
+        topBar = {
+            TopBar()
+        },
+        bottomBar = {
+            BottomNavBar(navController)
+        }
+    ) { innerPadding ->
+        NavHost(
+            navController = navController,
+            startDestination = Screens.SEARCH,
+            modifier = Modifier.padding(innerPadding)
+        ) {
+            composable(Screens.OVERVIEW) { OverviewScreen() }
+            composable(Screens.SEARCH) { SearchScreen() }
+            composable(Screens.HISTORY) { HistoryScreen() }
+        }
+    }
+}
+
+@Composable
+fun BottomNavBar(navController: NavController) {
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = navBackStackEntry?.destination?.route
+
+    NavigationBar (
+        containerColor = MaterialTheme.colorScheme.primaryContainer
+    ) {
+        NavigationBarItem(
+            selected = (currentRoute == Screens.OVERVIEW),
+            onClick = { navController.navigate(Screens.OVERVIEW) },
+            icon = { Icon(Icons.Default.Place, contentDescription = null) },
+            label = { Text("Overview") }
+        )
+        NavigationBarItem(
+            selected = (currentRoute == Screens.SEARCH),
+            onClick = { navController.navigate(Screens.SEARCH) },
+            icon = { Icon(Icons.Default.Search, contentDescription = null) },
+            label = { Text("Search") }
+        )
+        NavigationBarItem(
+            selected = (currentRoute == Screens.HISTORY),
+            onClick = { navController.navigate(Screens.HISTORY) },
+            icon = { Icon(Icons.Default.Refresh, contentDescription = null) },
+            label = { Text("History") }
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun TopBar() { // Topbar from documentation with modifications
+    TopAppBar(
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            titleContentColor = MaterialTheme.colorScheme.primary,
+        ),
+        title = {
+            Text("Campus360")
+        }
+    )
+}
+
+object Screens {
+    const val SEARCH = "search"
+    const val OVERVIEW = "overview"
+    const val HISTORY = "history"
+}
