@@ -17,14 +17,20 @@ fun HistoryScreen() {
         verticalArrangement = Arrangement.Top,
         modifier = Modifier
             .fillMaxSize()
+            .padding(all = 16.dp)
     ) {
         Text(
             text = "Previously Visited Rooms",
             style = MaterialTheme.typography.headlineSmall,
         )
-        Column() { }
         Spacer(modifier = Modifier.height(16.dp))
-        RoomItemCard("J1270", houseName = "J")
+        RoomItemCard("J1270", houseName = "J", roomType = "room")
+        Spacer(modifier = Modifier.height(16.dp))
+        RoomItemCard("J1630", houseName = "J", roomType = "room")
+        Spacer(modifier = Modifier.height(16.dp))
+        RoomItemCard("G312", houseName = "G", roomType = "room")
+        Spacer(modifier = Modifier.height(16.dp))
+        RoomItemCard("Library", houseName = "H", roomType = "poi")
     }
 
 }

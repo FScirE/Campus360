@@ -11,8 +11,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.materialIcon
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,7 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun RoomItemCard(roomName: String, houseName: String) {
+fun RoomItemCard(roomName: String, houseName: String, roomType: String) {
     Card(
         colors = CardDefaults.cardColors(
             containerColor = Color(color = 0xffffffff),
@@ -49,7 +51,12 @@ fun RoomItemCard(roomName: String, houseName: String) {
                 Column(
 
                 ) {
-                    Text(text="Room $roomName")
+                    if (roomType == "room") {
+                        Text(text="Room $roomName")
+                    }
+                    else {
+                        Text(text="$roomName")
+                    }
                     Text(
                         text = "House $houseName",
                         fontSize = (12.sp)
