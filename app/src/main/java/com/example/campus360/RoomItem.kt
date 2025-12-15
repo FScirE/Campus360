@@ -32,7 +32,7 @@ fun RoomItemCard(roomName: String, houseName: String, roomType: String) {
         modifier = Modifier
             .fillMaxWidth()
             .height(72.dp)
-            .border(2.dp, color = MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(8.dp))
+            .border(1.dp, color = MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(8.dp))
     ) {
         Box(modifier=Modifier.padding(12.dp)) {
             Row(
