@@ -18,7 +18,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            Campus360Theme {
+            Campus360Theme(dynamicColor = false ) {
                 MainScreen()
             }
         }
