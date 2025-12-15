@@ -16,6 +16,45 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.runtime.getValue
 import androidx.navigation.compose.currentBackStackEntryAsState
 
+@Composable
+fun BottomNavBar(navController: NavController) {
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = navBackStackEntry?.destination?.route
+
+    NavigationBar (
+        containerColor = MaterialTheme.colorScheme.surface,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+    ) {
+        NavigationBarItem(
+            selected = (currentRoute == Screens.OVERVIEW),
+            onClick = { navController.navigate(Screens.OVERVIEW) },
+            icon = { Icon(Icons.Default.Place, contentDescription = null) },
+            label = { Text("Overview") },
+            colors = NavigationBarItemDefaults.colors(
+                indicatorColor = MaterialTheme.colorScheme.background
+            )
+        )
+        NavigationBarItem(
+            selected = (currentRoute == Screens.SEARCH),
+            onClick = { navController.navigate(Screens.SEARCH) },
+            icon = { Icon(Icons.Default.Search, contentDescription = null) },
+            label = { Text("Search") },
+            colors = NavigationBarItemDefaults.colors(
+                indicatorColor = MaterialTheme.colorScheme.background
+            )
+        )
+        NavigationBarItem(
+            selected = (currentRoute == Screens.HISTORY),
+            onClick = { navController.navigate(Screens.HISTORY) },
+            icon = { Icon(Icons.Default.Refresh, contentDescription = null) },
+            label = { Text("History") },
+            colors = NavigationBarItemDefaults.colors(
+                indicatorColor = MaterialTheme.colorScheme.background
+            )
+        )
+    }
+}
+
 @Preview
 @Composable
 fun MainScreen() {
@@ -37,36 +76,6 @@ fun MainScreen() {
             composable(Screens.SEARCH) { SearchScreen() }
             composable(Screens.HISTORY) { HistoryScreen() }
         }
-    }
-}
-
-@Composable
-fun BottomNavBar(navController: NavController) {
-    val navBackStackEntry by navController.currentBackStackEntryAsState()
-    val currentRoute = navBackStackEntry?.destination?.route
-
-    NavigationBar (
-        containerColor = MaterialTheme.colorScheme.surface,
-        contentColor = MaterialTheme.colorScheme.onSurface
-    ) {
-        NavigationBarItem(
-            selected = (currentRoute == Screens.OVERVIEW),
-            onClick = { navController.navigate(Screens.OVERVIEW) },
-            icon = { Icon(Icons.Default.Place, contentDescription = null) },
-            label = { Text("Overview") }
-        )
-        NavigationBarItem(
-            selected = (currentRoute == Screens.SEARCH),
-            onClick = { navController.navigate(Screens.SEARCH) },
-            icon = { Icon(Icons.Default.Search, contentDescription = null) },
-            label = { Text("Search") }
-        )
-        NavigationBarItem(
-            selected = (currentRoute == Screens.HISTORY),
-            onClick = { navController.navigate(Screens.HISTORY) },
-            icon = { Icon(Icons.Default.Refresh, contentDescription = null) },
-            label = { Text("History") }
-        )
     }
 }
 
