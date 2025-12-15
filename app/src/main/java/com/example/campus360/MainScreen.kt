@@ -1,5 +1,7 @@
 package com.example.campus360
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.navigation.compose.composable
 import androidx.compose.material3.*
@@ -9,17 +11,24 @@ import androidx.navigation.compose.rememberNavController
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.currentBackStackEntryAsState
 
 @Composable
-fun BottomNavBar(navController: NavController) {
-    val navBackStackEntry by navController.currentBackStackEntryAsState()
-    val currentRoute = navBackStackEntry?.destination?.route
+fun BottomNavBar(navController: NavController, currentRoute: String?) {
+    val navBarIconColors = NavigationBarItemDefaults.colors(
+        indicatorColor = MaterialTheme.colorScheme.background,
+        unselectedIconColor = MaterialTheme.colorScheme.onSurface.copy(0.75f),
+        unselectedTextColor = MaterialTheme.colorScheme.onSurface.copy(0.75f),
+        selectedIconColor = MaterialTheme.colorScheme.onSurface,
+        selectedTextColor = MaterialTheme.colorScheme.onSurface
+    )
 
     NavigationBar (
         containerColor = MaterialTheme.colorScheme.surface,
@@ -30,27 +39,21 @@ fun BottomNavBar(navController: NavController) {
             onClick = { navController.navigate(Screens.OVERVIEW) },
             icon = { Icon(Icons.Default.Place, contentDescription = null) },
             label = { Text("Overview") },
-            colors = NavigationBarItemDefaults.colors(
-                indicatorColor = MaterialTheme.colorScheme.background
-            )
+            colors = navBarIconColors
         )
         NavigationBarItem(
             selected = (currentRoute == Screens.SEARCH),
             onClick = { navController.navigate(Screens.SEARCH) },
-            icon = { Icon(Icons.Default.Search, contentDescription = null) },
-            label = { Text("Search") },
-            colors = NavigationBarItemDefaults.colors(
-                indicatorColor = MaterialTheme.colorScheme.background
-            )
+            icon = { Icon(Icons.Default.Home, contentDescription = null) },
+            label = { Text("Home") },
+            colors = navBarIconColors
         )
         NavigationBarItem(
             selected = (currentRoute == Screens.HISTORY),
             onClick = { navController.navigate(Screens.HISTORY) },
             icon = { Icon(Icons.Default.Refresh, contentDescription = null) },
             label = { Text("History") },
-            colors = NavigationBarItemDefaults.colors(
-                indicatorColor = MaterialTheme.colorScheme.background
-            )
+            colors = navBarIconColors
         )
     }
 }
@@ -59,12 +62,16 @@ fun BottomNavBar(navController: NavController) {
 @Composable
 fun MainScreen() {
     val navController = rememberNavController()
+
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = navBackStackEntry?.destination?.route
+
     Scaffold(
         topBar = {
-            TopBar()
+            TopBar(currentRoute)
         },
         bottomBar = {
-            BottomNavBar(navController)
+            BottomNavBar(navController, currentRoute)
         }
     ) { innerPadding ->
         NavHost(
@@ -81,14 +88,18 @@ fun MainScreen() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TopBar() { // Topbar from documentation with modifications
+fun TopBar(currentRoute: String?) { // Topbar from documentation with modifications
     TopAppBar(
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.primary,
             titleContentColor = MaterialTheme.colorScheme.onPrimary,
         ),
         title = {
-            Text("Campus360")
+            AnimatedVisibility(
+                visible = (currentRoute != Screens.SEARCH)
+            ) {
+                Text("Campus360")
+            }
         }
     )
 }

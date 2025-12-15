@@ -33,61 +33,70 @@ import androidx.compose.ui.unit.dp
 @Preview
 @Composable
 fun SearchScreen() {
+    var searchQuery = ""
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             //.background(Color(0xfff2f2f2)) // Use color theme later
     ) {
-        HeaderSection()
+        HeaderSection(searchQuery) { newQuery -> searchQuery = newQuery }
         PopularSection()
     }
 }
 
 @Composable
-fun HeaderSection() {
+fun HeaderSection(searchQuery: String, onSearchChange: (String) -> Unit) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
+        verticalArrangement = Arrangement.SpaceBetween,
         modifier = Modifier
             .fillMaxWidth()
             .fillMaxHeight(0.35f)
             .background(MaterialTheme.colorScheme.primary)
+            .padding(bottom = 24.dp)
     ) {
-        Icon(
-            imageVector = Icons.Default.LocationOn,
-            contentDescription = "Campus360 logo",
-            tint = Color(0xffffffff), // Use color theme later
-            modifier = Modifier.size(32.dp)
-        )
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Icon(
+                imageVector = Icons.Default.LocationOn,
+                contentDescription = "Campus360 logo",
+                tint = MaterialTheme.colorScheme.onPrimary,
+                modifier = Modifier.size(32.dp)
+            )
 
-        Spacer(modifier = Modifier.height(8.dp))
+            Spacer(Modifier.height(4.dp))
 
-        Text(
-            text = "Campus360",
-            style = MaterialTheme.typography.headlineMedium,
-            color = Color(0xffffffff) // Use color theme later
-        )
+            Text(
+                text = "Campus360",
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.onPrimary
+            )
+        }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(
+                text = "Where do you want to go?",
+                color = MaterialTheme.colorScheme.onPrimary
+            )
 
-        Text(
-            text = "Where do you want to go?",
-            color = Color(0xffffffff) // Use color theme later
-        )
+            Spacer(modifier = Modifier.height(8.dp))
 
-        Spacer(modifier = Modifier.height(12.dp))
-
-        TextField(
-            value = "",
-            onValueChange = {},
-            placeholder = { Text("Search for a room...") },
-            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-            colors = TextFieldDefaults.colors(
-                focusedIndicatorColor = Color.Transparent,
-                unfocusedIndicatorColor = Color.Transparent
-            ),
-            shape = RoundedCornerShape(8.dp)
-        )
+            TextField(
+                value = searchQuery,
+                onValueChange = onSearchChange,
+                placeholder = { Text("Search for a room...") },
+                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                colors = TextFieldDefaults.colors(
+                    focusedIndicatorColor = Color.Transparent,
+                    unfocusedIndicatorColor = Color.Transparent
+                ),
+                shape = RoundedCornerShape(8.dp)
+            )
+        }
     }
 }
 
