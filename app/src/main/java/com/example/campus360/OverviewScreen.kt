@@ -13,7 +13,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -59,7 +61,7 @@ fun OverviewScreen() {
                 ) {
                     Text(
                         "J",
-                        color = Color.Black,
+                        color = MaterialTheme.colorScheme.onPrimary,
                         textAlign = TextAlign.Center,
                         fontSize = 10.sp
                     )
@@ -74,7 +76,7 @@ fun OverviewScreen() {
                 ) {
                     Text(
                         "G",
-                        color = Color.Black,
+                        color = MaterialTheme.colorScheme.onPrimary,
                         textAlign = TextAlign.Center,
                         fontSize = 10.sp
                     )
@@ -85,17 +87,24 @@ fun OverviewScreen() {
                         .offset(x = 130.dp, y = 210.dp)
                         .size(18.dp),
                     shape = CircleShape,
-                    contentPadding = PaddingValues(0.dp)
+                    contentPadding = PaddingValues(0.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.primary
+                    )
                 ) {
                     Text(
                         "H",
-                        color = Color.Black,
+                        color = MaterialTheme.colorScheme.onPrimary,
                         textAlign = TextAlign.Center,
                         fontSize = 10.sp
                     )
                 }
             }
         }
-        androidx.compose.material3.Text("Select a building to view rooms", fontSize = 10.sp)
+        Text(
+            "Select a building to view rooms",
+            fontSize = 10.sp,
+            color = MaterialTheme.colorScheme.onSurface
+        )
     }
 }

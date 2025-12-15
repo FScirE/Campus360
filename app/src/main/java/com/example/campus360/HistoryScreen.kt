@@ -22,6 +22,7 @@ fun HistoryScreen() {
         Text(
             text = "Previously Visited Rooms",
             style = MaterialTheme.typography.headlineSmall,
+            color = MaterialTheme.colorScheme.onSurface
         )
         Spacer(modifier = Modifier.height(16.dp))
         RoomItemCard("J1270", houseName = "J", roomType = "room")

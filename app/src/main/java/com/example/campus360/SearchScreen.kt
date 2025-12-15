@@ -101,7 +101,8 @@ fun PopularSection() {
     ) {
         Text(
             text = "Popular Areas",
-            style = MaterialTheme.typography.headlineSmall
+            style = MaterialTheme.typography.headlineSmall,
+            color = MaterialTheme.colorScheme.onSurface
         )
     }
 }
