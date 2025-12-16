@@ -26,6 +26,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -39,7 +40,8 @@ import androidx.compose.ui.unit.sp
 @Preview
 @Composable
 fun OverviewScreen() {
-    var selectedHouse by remember { mutableStateOf<String?>(null) }
+    var selectedHouse by rememberSaveable { mutableStateOf<Char?>(null) }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -61,7 +63,7 @@ fun OverviewScreen() {
                     contentScale = ContentScale.Crop
                 )
                 Button(
-                    onClick = { selectedHouse = "J" },
+                    onClick = { selectedHouse = 'J' },
                     modifier = Modifier
                         .offset(x = 97.dp, y = 130.dp)
                         .size(18.dp),
@@ -76,7 +78,7 @@ fun OverviewScreen() {
                     )
                 }
                 Button(
-                    onClick = { selectedHouse = "G" },
+                    onClick = { selectedHouse = 'G' },
                     modifier = Modifier
                         .offset(x = 170.dp, y = 275.dp)
                         .size(18.dp),
@@ -91,7 +93,7 @@ fun OverviewScreen() {
                     )
                 }
                 Button(
-                    onClick = { selectedHouse = "H" },
+                    onClick = { selectedHouse = 'H' },
                     modifier = Modifier
                         .offset(x = 130.dp, y = 210.dp)
                         .size(18.dp),
@@ -117,22 +119,25 @@ fun OverviewScreen() {
         )
     }
     //Just testing on how UI will look, add all rooms into either a data class or something.
-    val rooms = listOf(
-        Triple("J1270", "J", "room"),
-        Triple("J1310", "J", "room"),
-        Triple("J1420", "J", "room"),
-        Triple("J1630", "J", "room"),
-        Triple("J1740", "J", "room"),
-        Triple("J1870", "J", "room"),
-        Triple("G323", "G", "room"),
-        Triple("G321", "G", "room"),
-        Triple("H321", "H", "room"),
-        Triple("H323", "H", "room"),
-        Triple("Library", "H", "Library")
+    val locations = listOf(
+        Location("J1270", LocationType.ROOM, 'J', 1),
+        Location("J1310", LocationType.ROOM, 'J', 1),
+        Location("J1420", LocationType.ROOM, 'J', 1),
+        Location("J1630", LocationType.ROOM, 'J', 1),
+        Location("J1740", LocationType.ROOM, 'J', 1),
+        Location("J1870", LocationType.ROOM, 'J', 1),
+
+        Location("G323", LocationType.ROOM, 'G', 3),
+        Location("G321", LocationType.ROOM, 'G', 3),
+
+        Location("H321", LocationType.ROOM, 'H', 3),
+        Location("H323", LocationType.ROOM, 'H', 3),
+
+        Location("Library", LocationType.LIBRARY, 'H', 3)
     )
 
-    val filteredRooms = if (selectedHouse != null) {
-        rooms.filter { it.second == selectedHouse }
+    val filteredLocation = if (selectedHouse != null) {
+        locations.filter { it.house == selectedHouse }
     } else {
         emptyList()
     }
@@ -143,12 +148,14 @@ fun OverviewScreen() {
             .padding(horizontal = 16.dp)
             .fillMaxSize()
     ) {
-        items(filteredRooms) { (roomName, houseName, roomType) ->
+        items(filteredLocation, key = { it.name }) {
             RoomItemCard(
-                roomName = roomName,
-                houseName = houseName,
-                roomType = roomType
+                roomName = it.name,
+                houseName = it.house,
+                isRoom = it.type == LocationType.ROOM,
+                icon = it.type.icon
             )
+
             Spacer(modifier = Modifier.height(16.dp))
         }
     }

@@ -61,7 +61,6 @@ fun SearchScreen() {
 @Composable
 fun HeaderSection() {
     var searchQuery by rememberSaveable { mutableStateOf("") }
-    val focusManager = LocalFocusManager.current
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -71,10 +70,6 @@ fun HeaderSection() {
             .fillMaxHeight(0.35f)
             .background(MaterialTheme.colorScheme.primary)
             .padding(bottom = 24.dp)
-            .clickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null
-            ) { focusManager.clearFocus() }
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally
@@ -124,9 +119,9 @@ fun HeaderSection() {
 @Composable
 fun PopularSection() {
     val popularRooms = listOf(
-        Location("Multisalen", LocationType.POI, 'J', 1),
-        Location("Student Cafeteria", LocationType.POI, 'H', 2),
-        Location("Library", LocationType.POI, 'H', 2)
+        Location("Multisalen", LocationType.MULTISALEN, 'J', 1),
+        Location("Student Cafeteria", LocationType.STUDENT_CAFE, 'H', 3),
+        Location("Library", LocationType.LIBRARY, 'H', 3)
     )
 
     LazyColumn (
@@ -150,8 +145,9 @@ fun PopularSection() {
         items(items = popularRooms, key = { it.name }) {
             RoomItemCard(
                 roomName = it.name,
-                houseName = it.house.toString(),
-                roomType = "POI"
+                houseName = it.house,
+                isRoom = it.type == LocationType.ROOM,
+                icon = it.type.icon
             )
 
             Spacer(modifier = Modifier.height(12.dp))

@@ -25,14 +25,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun RoomItemCard(roomName: String, houseName: String, roomType: String) {
+fun RoomItemCard(roomName: String, houseName: Char, isRoom: Boolean, icon: ImageVector?) {
     Card(
         colors = CardDefaults.cardColors(
-            containerColor = Color(color = 0xffffffff),
+            containerColor = MaterialTheme.colorScheme.surface,
         ),
         modifier = Modifier
             .fillMaxWidth()
@@ -40,9 +41,7 @@ fun RoomItemCard(roomName: String, houseName: String, roomType: String) {
             .border(1.dp, color = MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(8.dp))
     ) {
         Box(modifier=Modifier.padding(12.dp)) {
-            Row(
-
-            ) {
+            Row {
                 Card(
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.secondary
@@ -58,7 +57,7 @@ fun RoomItemCard(roomName: String, houseName: String, roomType: String) {
                         modifier = Modifier.fillMaxSize()
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Info,
+                            imageVector = icon ?: Icons.Default.Info,
                             contentDescription = null,
                             modifier = Modifier.size(32.dp),
                             tint = MaterialTheme.colorScheme.onSurface
@@ -66,14 +65,12 @@ fun RoomItemCard(roomName: String, houseName: String, roomType: String) {
                     }
                 }
                 Spacer(modifier = Modifier.width(12.dp))
-                Column(
-
-                ) {
-                    if (roomType == "room") {
+                Column {
+                    if (isRoom) {
                         Text(text="Room $roomName")
                     }
                     else {
-                        Text(text="$roomName")
+                        Text(text=roomName)
                     }
                     Text(
                         text = "House $houseName",

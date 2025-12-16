@@ -1,6 +1,8 @@
 package com.example.campus360
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.navigation.compose.composable
@@ -11,12 +13,16 @@ import androidx.navigation.compose.rememberNavController
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.currentBackStackEntryAsState
 
@@ -62,16 +68,23 @@ fun BottomNavBar(navController: NavController, currentRoute: String?) {
 @Composable
 fun MainScreen() {
     val navController = rememberNavController()
+    val focusManager = LocalFocusManager.current
 
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
 
     Scaffold(
         topBar = {
-            TopBar(currentRoute)
+            TopBar(navController, currentRoute)
         },
         bottomBar = {
             BottomNavBar(navController, currentRoute)
+        },
+        modifier = Modifier.clickable(
+            interactionSource = remember { MutableInteractionSource() },
+            indication = null
+        ) {
+            focusManager.clearFocus() // Unfocus inputs when press elsewhere
         }
     ) { innerPadding ->
         NavHost(
@@ -88,8 +101,8 @@ fun MainScreen() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TopBar(currentRoute: String?) { // Topbar from documentation with modifications
-    TopAppBar(
+fun TopBar(navController: NavController, currentRoute: String?) { // Topbar from documentation with modifications
+    CenterAlignedTopAppBar(
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.primary,
             titleContentColor = MaterialTheme.colorScheme.onPrimary,
@@ -99,6 +112,19 @@ fun TopBar(currentRoute: String?) { // Topbar from documentation with modificati
                 visible = (currentRoute != Screens.SEARCH)
             ) {
                 Text("Campus360")
+            }
+        },
+        navigationIcon = {
+            IconButton(
+                onClick = {
+                    navController.navigateUp()
+                }
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Default.ArrowBack,
+                    contentDescription = "Go back",
+                    tint = MaterialTheme.colorScheme.onPrimary
+                )
             }
         }
     )

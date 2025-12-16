@@ -5,6 +5,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.material3.*
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -13,25 +15,37 @@ import androidx.compose.ui.unit.*
 @Preview
 @Composable
 fun HistoryScreen() {
-    Column(
+    val history = listOf(
+        Location("J1270", LocationType.ROOM, 'J', 1),
+        Location("J1630", LocationType.ROOM, 'J', 1),
+        Location("G312", LocationType.ROOM, 'G', 3),
+        Location("Library", LocationType.LIBRARY, 'H', 3)
+    )
+
+    LazyColumn (
         verticalArrangement = Arrangement.Top,
         modifier = Modifier
             .fillMaxSize()
             .padding(all = 16.dp)
     ) {
-        Text(
-            text = "Previously Visited Rooms",
-            style = MaterialTheme.typography.headlineSmall,
-            color = MaterialTheme.colorScheme.onSurface
-        )
-        Spacer(modifier = Modifier.height(16.dp))
-        RoomItemCard("J1270", houseName = "J", roomType = "room")
-        Spacer(modifier = Modifier.height(16.dp))
-        RoomItemCard("J1630", houseName = "J", roomType = "room")
-        Spacer(modifier = Modifier.height(16.dp))
-        RoomItemCard("G312", houseName = "G", roomType = "room")
-        Spacer(modifier = Modifier.height(16.dp))
-        RoomItemCard("Library", houseName = "H", roomType = "poi")
+        item {
+            Text(
+                text = "Previously Visited Rooms",
+                style = MaterialTheme.typography.headlineSmall,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        }
+
+        items (items = history, key = { it.name }) {
+            RoomItemCard(
+                roomName = it.name,
+                houseName = it.house,
+                isRoom = it.type == LocationType.ROOM,
+                icon = it.type.icon
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+        }
     }
 
 }
