@@ -51,7 +51,10 @@ Use
 
 ## How to Use
 
-If any of these fail with error: `ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH.`, 
+The following terminal commands are tailored for the terminal in Android Studio, and should work in a Linux terminal as well. 
+If you are on Windows, then simply skip the "`./`" before each command.
+
+If any of these fail with error: "`ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH.`", 
 then follow the instructions from this thread: https://stackoverflow.com/questions/64359564/error-java-home-is-not-set-and-no-java-command-could-be-found-in-your-flutter
 (note: JDK 25 is not supported)
 
