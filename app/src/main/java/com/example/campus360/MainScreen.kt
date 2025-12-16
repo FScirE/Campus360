@@ -1,6 +1,11 @@
 package com.example.campus360
 
+import android.transition.Transition
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.slideIn
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.height
@@ -23,6 +28,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.currentBackStackEntryAsState
 
@@ -109,9 +115,11 @@ fun TopBar(navController: NavController, currentRoute: String?) { // Topbar from
         ),
         title = {
             AnimatedVisibility(
-                visible = (currentRoute != Screens.SEARCH)
+                visible = (currentRoute != Screens.SEARCH),
+                enter = slideInVertically(initialOffsetY = { -it }),
+                exit = slideOutVertically(targetOffsetY = { -it })
             ) {
-                Text("Campus360")
+                Text("Campus360", modifier = Modifier.testTag("topTitle"))
             }
         },
         navigationIcon = {

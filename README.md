@@ -51,6 +51,10 @@ Use
 
 ## How to Use
 
+If any of these fail with error: `ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH.`, 
+then follow the instructions from this thread: https://stackoverflow.com/questions/64359564/error-java-home-is-not-set-and-no-java-command-could-be-found-in-your-flutter
+(note: JDK 25 is not supported)
+
 ### Build
 
 #### Build Debug APK:
@@ -59,12 +63,6 @@ Use
 ./gradlew assembleDebug
 ```
 The APK file will be found in <b>./app/build/outputs/apk/debug</b>
-
-### Test
-
-```sh
-./gradlew test --rerun-tasks
-```
 
 ### Run
 
@@ -77,6 +75,17 @@ The APK file will be found in <b>./app/build/outputs/apk/debug</b>
 1. Open Device Manager
 2. Start your virtual device
 3. Run app (Green play button on top bar)
+
+### Test
+
+```sh
+./gradlew test --rerun-tasks
+```
+
+And with virtual device running:
+```
+./gradlew cAT --rerun-tasks
+```
 
 ## License
 
