@@ -3,6 +3,10 @@ package com.example.campus360
 import android.transition.Transition
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.core.EaseInOut
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideIn
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
@@ -116,8 +120,13 @@ fun TopBar(navController: NavController, currentRoute: String?) { // Topbar from
         title = {
             AnimatedVisibility(
                 visible = (currentRoute != Screens.SEARCH),
-                enter = slideInVertically(initialOffsetY = { -it }),
-                exit = slideOutVertically(targetOffsetY = { -it })
+                enter = slideInVertically(initialOffsetY = { -it * 2 }),
+                exit = fadeOut(
+                    animationSpec = tween(
+                        durationMillis = 500,
+                        easing = EaseInOut
+                    )
+                )
             ) {
                 Text("Campus360", modifier = Modifier.testTag("topTitle"))
             }

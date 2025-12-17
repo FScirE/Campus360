@@ -26,7 +26,7 @@ fun HistoryScreen() {
         verticalArrangement = Arrangement.Top,
         modifier = Modifier
             .fillMaxSize()
-            .padding(all = 16.dp)
+            .padding(all = 24.dp)
     ) {
         item {
             Text(
