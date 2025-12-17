@@ -36,6 +36,10 @@ fun HistoryScreen() {
             )
         }
 
+        item {
+            Spacer(Modifier.height(12.dp))
+        }
+
         items (items = history, key = { it.name }) {
             RoomItemCard(
                 roomName = it.name,
