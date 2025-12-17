@@ -86,7 +86,7 @@ The APK file will be found in <b>./app/build/outputs/apk/debug</b>
 ```
 
 And with virtual device running:
-```
+```sh
 ./gradlew cAT --rerun-tasks
 ```
 
