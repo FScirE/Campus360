@@ -1,4 +1,4 @@
-package com.example.campus360
+package com.example.campus360.ui
 
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -13,9 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Face
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.materialIcon
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -24,10 +22,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 @Composable
 fun RoomItemCard(roomName: String, houseName: Char, isRoom: Boolean, icon: ImageVector?) {
@@ -74,7 +70,7 @@ fun RoomItemCard(roomName: String, houseName: Char, isRoom: Boolean, icon: Image
                     }
                     Text(
                         text = "House $houseName",
-                        fontSize = (12.sp)
+                        style = MaterialTheme.typography.labelMedium
                     )
                 }
             }

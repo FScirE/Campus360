@@ -1,6 +1,5 @@
-package com.example.campus360
+package com.example.campus360.domain
 
-import android.graphics.drawable.Icon
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Group
