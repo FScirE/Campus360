@@ -17,7 +17,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.ui.tooling.preview.Preview
@@ -44,7 +46,7 @@ fun BottomNavBar(navController: NavController, currentRoute: String?) {
         NavigationBarItem(
             selected = (currentRoute == Screens.OVERVIEW),
             onClick = { navController.navigate(Screens.OVERVIEW) },
-            icon = { Icon(Icons.Default.Place, contentDescription = null) },
+            icon = { Icon(Icons.Default.Map, contentDescription = null) },
             label = { Text("Overview") },
             colors = navBarIconColors
         )
@@ -58,7 +60,7 @@ fun BottomNavBar(navController: NavController, currentRoute: String?) {
         NavigationBarItem(
             selected = (currentRoute == Screens.HISTORY),
             onClick = { navController.navigate(Screens.HISTORY) },
-            icon = { Icon(Icons.Default.Refresh, contentDescription = null) },
+            icon = { Icon(Icons.Default.History, contentDescription = null) },
             label = { Text("History") },
             colors = navBarIconColors
         )

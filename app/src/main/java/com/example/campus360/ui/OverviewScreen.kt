@@ -59,6 +59,7 @@ import androidx.compose.ui.unit.toSize
 import com.example.campus360.R
 import com.example.campus360.domain.Location
 import com.example.campus360.domain.LocationType
+import com.example.campus360.domain.LocationsDataQuery
 
 @Composable
 fun OverviewScreen() {
@@ -72,28 +73,7 @@ fun OverviewScreen() {
     var imageSize by remember { mutableStateOf(Offset.Zero) }
 
     //Just testing on how UI will look, add all rooms into either a data class or something.
-    val locations = listOf(
-        Location("J1270", LocationType.ROOM, 'J', 1),
-        Location("J1310", LocationType.ROOM, 'J', 1),
-        Location("J1420", LocationType.ROOM, 'J', 1),
-        Location("J1630", LocationType.ROOM, 'J', 1),
-        Location("J1740", LocationType.ROOM, 'J', 1),
-        Location("J1870", LocationType.ROOM, 'J', 1),
-
-        Location("G323", LocationType.ROOM, 'G', 3),
-        Location("G321", LocationType.ROOM, 'G', 3),
-
-        Location("H321", LocationType.ROOM, 'H', 3),
-        Location("H323", LocationType.ROOM, 'H', 3),
-
-        Location("Library", LocationType.LIBRARY, 'H', 3)
-    )
-
-    val filteredLocation = if (selectedHouse != null) {
-        locations.filter { it.house == selectedHouse }
-    } else {
-        emptyList()
-    }
+    val locations = LocationsDataQuery.getFilteredLocations(houseFilter = selectedHouse, emptyDefault = true)
 
     Column(
         modifier = Modifier.fillMaxSize(),
@@ -187,7 +167,7 @@ fun OverviewScreen() {
                 .padding(horizontal = 24.dp)
                 .fillMaxSize()
         ) {
-            items(filteredLocation, key = { it.name }) {
+            items(locations, key = { it.name }) {
                 RoomItemCard(
                     roomName = it.name,
                     houseName = it.house,

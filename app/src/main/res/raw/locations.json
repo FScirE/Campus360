@@ -1,0 +1,31 @@
+[
+  { "name": "J1270", "type": "ROOM", "house": "J", "floor": 1 },
+  { "name": "J1280", "type": "ROOM", "house": "J", "floor": 1 },
+  { "name": "J1360", "type": "ROOM", "house": "J", "floor": 1 },
+  { "name": "J1610", "type": "ROOM", "house": "J", "floor": 1 },
+  { "name": "J1620", "type": "ROOM", "house": "J", "floor": 1 },
+  { "name": "J1630", "type": "ROOM", "house": "J", "floor": 1 },
+  { "name": "J1640", "type": "ROOM", "house": "J", "floor": 1 },
+  { "name": "J1650", "type": "ROOM", "house": "J", "floor": 1 },
+
+  { "name": "H313", "type": "ROOM", "house": "H", "floor": 3 },
+  { "name": "H320", "type": "ROOM", "house": "H", "floor": 3 },
+  { "name": "H321", "type": "ROOM", "house": "H", "floor": 3 },
+  { "name": "H322", "type": "ROOM", "house": "H", "floor": 3 },
+
+  { "name": "G220", "type": "ROOM", "house": "G", "floor": 2 },
+  { "name": "G226", "type": "ROOM", "house": "G", "floor": 2 },
+  { "name": "G227", "type": "ROOM", "house": "G", "floor": 2 },
+  { "name": "G228", "type": "ROOM", "house": "G", "floor": 2 },
+  { "name": "G229", "type": "ROOM", "house": "G", "floor": 2 },
+  { "name": "G312", "type": "ROOM", "house": "G", "floor": 3 },
+  { "name": "G313", "type": "ROOM", "house": "G", "floor": 3 },
+  { "name": "G321", "type": "ROOM", "house": "G", "floor": 3 },
+  { "name": "G323", "type": "ROOM", "house": "G", "floor": 3 },
+
+  { "name": "Library", "type": "LIBRARY", "house": "H", "floor": 3 },
+  { "name": "Multisalen", "type": "MULTISALEN", "house": "J", "floor": 1 },
+  { "name": "Ericsson Space Lab", "type": "SPACE_LAB", "house": "J", "floor": 2 },
+  { "name": "Student Cafeteria", "type": "STUDENT_CAFE", "house": "H", "floor": 3 },
+  { "name": "Cafeteria", "type": "CAFETERIA", "house": "J", "floor": 1 }
+]

@@ -31,6 +31,7 @@ fun RoomItemCard(roomName: String, houseName: Char, isRoom: Boolean, icon: Image
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface,
         ),
+        shape = RoundedCornerShape(8.dp),
         modifier = Modifier
             .fillMaxWidth()
             .height(72.dp)

@@ -11,16 +11,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.*
 import com.example.campus360.domain.Location
 import com.example.campus360.domain.LocationType
+import com.example.campus360.domain.LocationsDataQuery
 
 @Preview
 @Composable
 fun HistoryScreen() {
-    val history = listOf(
-        Location("J1270", LocationType.ROOM, 'J', 1),
-        Location("J1630", LocationType.ROOM, 'J', 1),
-        Location("G312", LocationType.ROOM, 'G', 3),
-        Location("Library", LocationType.LIBRARY, 'H', 3)
-    )
+    val history = LocationsDataQuery.getAllLocations()
 
     LazyColumn (
         verticalArrangement = Arrangement.Top,
