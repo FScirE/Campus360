@@ -31,7 +31,7 @@ fun HistoryScreen() {
         item {
             Text(
                 text = "Previously Visited Rooms",
-                style = MaterialTheme.typography.headlineSmall,
+                style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface
             )
         }
@@ -48,7 +48,7 @@ fun HistoryScreen() {
                 icon = it.type.icon
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(12.dp))
         }
     }
 
