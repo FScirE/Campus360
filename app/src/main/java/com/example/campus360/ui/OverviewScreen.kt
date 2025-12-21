@@ -3,7 +3,9 @@ package com.example.campus360.ui
 import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTransformGestures
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -72,7 +74,6 @@ fun OverviewScreen() {
     var imagePos by remember { mutableStateOf(Offset.Zero) }
     var imageSize by remember { mutableStateOf(Offset.Zero) }
 
-    //Just testing on how UI will look, add all rooms into either a data class or something.
     val locations = LocationsDataQuery.getFilteredLocations(houseFilter = selectedHouse, emptyDefault = true)
 
     Column(
@@ -105,6 +106,12 @@ fun OverviewScreen() {
                         translationX = offset.x,
                         translationY = offset.y
                     )
+                    .clickable (
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null
+                    ) {
+                        selectedHouse = null
+                    }
             ) {
                 val painter = painterResource(id = R.drawable.overview)
 
