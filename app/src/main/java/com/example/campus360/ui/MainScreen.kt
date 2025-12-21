@@ -97,7 +97,7 @@ fun MainScreen() {
         ) {
             composable(Screens.OVERVIEW) { OverviewScreen() }
             composable(Screens.SEARCH) { SearchScreen() }
-            composable(Screens.HISTORY) { HistoryScreen() }
+            composable(Screens.HISTORY) { SetRoomScreen() }
         }
     }
 }
