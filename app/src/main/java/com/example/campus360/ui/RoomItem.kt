@@ -26,8 +26,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun RoomItemCard(roomName: String, houseName: Char, isRoom: Boolean, icon: ImageVector?) {
+fun RoomItemCard(roomName: String, houseName: Char, isRoom: Boolean, icon: ImageVector?, onClick: () -> Unit = {}) {
     Card(
+        onClick = onClick,
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface,
         ),
