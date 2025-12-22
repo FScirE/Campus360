@@ -78,6 +78,7 @@ fun HeaderSection() {
     var houseFilter: Char? by remember { mutableStateOf(null) }
     var floorFilter: Int? by remember { mutableStateOf(null) }
 
+    val locations = LocationsDataQuery.getAllLocations()
     val searchSuggestions = LocationsDataQuery.getFilteredLocations(
         nameFilter = searchField.text,
         typeFilter = typeFilter,
@@ -124,76 +125,21 @@ fun HeaderSection() {
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // Search bar with search suggestion dropdown
-            // Inspired by https://stackoverflow.com/questions/79787109/how-to-create-a-searchable-dropdown-autocomplete-textfield-in-jetpack-compose-wi
-
-            var isFocused by remember { mutableStateOf(false) }
-
-            ExposedDropdownMenuBox(
-                expanded = isFocused,
-                onExpandedChange = {}
-            ) {
-                OutlinedTextField(
-                    value = searchField,
-                    onValueChange = { searchField = it },
-                    placeholder = { Text("Search for a room...") },
-                    leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-                    colors = TextFieldDefaults.colors(
-                        unfocusedContainerColor = MaterialTheme.colorScheme.background,
-                        focusedContainerColor = MaterialTheme.colorScheme.background,
-                        errorContainerColor = MaterialTheme.colorScheme.background,
-
-                        focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                        unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
-                        errorTextColor = MaterialTheme.colorScheme.onSurface,
-
-                        unfocusedPlaceholderColor = MaterialTheme.colorScheme.onSurface.copy(0.8f),
-                        focusedPlaceholderColor = MaterialTheme.colorScheme.onSurface.copy(0.8f),
-
-                        focusedLeadingIconColor = MaterialTheme.colorScheme.onSurface.copy(0.8f),
-                        unfocusedLeadingIconColor = MaterialTheme.colorScheme.onSurface.copy(0.8f),
-                        errorLeadingIconColor = MaterialTheme.colorScheme.onSurface.copy(0.8f),
-
-                        focusedIndicatorColor = Color.Transparent,
-                        unfocusedIndicatorColor = Color.Transparent,
-                        errorIndicatorColor = Color.Red
-                    ),
-                    shape = RoundedCornerShape(8.dp),
-                    singleLine = true,
-                    isError = searchSuggestions.isEmpty(),
-                    modifier = Modifier
-                        .menuAnchor(MenuAnchorType.PrimaryEditable)
-                        .onFocusChanged { isFocused = it.isFocused }
-                        .padding(bottom = 2.dp)
-                )
-
-                ExposedDropdownMenu(
-                    expanded = isFocused && !searchSuggestions.isEmpty() /*&& searchQuery != ""*/,
-                    onDismissRequest = {},
-                    shape = RoundedCornerShape(8.dp),
-                    containerColor = MaterialTheme.colorScheme.background
-                ) {
-                    searchSuggestions.forEach {
-                        DropdownMenuItem(
-                            text = { Text(it) },
-                            onClick = { searchField = TextFieldValue(
-                                text = it,
-                                selection = TextRange(it.length) // Set cursor to end
-                            )},
-                            colors = MenuDefaults.itemColors(
-                                textColor = MaterialTheme.colorScheme.onSurface
-                            )
-                        )
-
-                        if (searchSuggestions.last() != it) {
-                            HorizontalDivider(
-                                thickness = 1.dp,
-                                color = MaterialTheme.colorScheme.onBackground
-                            )
-                        }
-                    }
-                }
-            }
+            SearchBar(
+                value = searchField,
+                onTextFieldChange = { searchField = it },
+                onDropdownItemClick = { searchField = TextFieldValue(
+                    text = it,
+                    selection = TextRange(it.length) // Set cursor to end
+                )},
+                onSearch = {
+                    val target = locations.find { it.name.equals(searchField.text, ignoreCase = true) }
+                    if (target != null)
+                        println("Searched for: ${target.name}")
+                },
+                searchSuggestions = searchSuggestions,
+                widthFraction = 0.8f
+            )
         }
     }
 }
