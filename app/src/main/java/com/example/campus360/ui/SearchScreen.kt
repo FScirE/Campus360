@@ -55,6 +55,7 @@ import com.example.campus360.domain.Location
 import com.example.campus360.domain.LocationType
 import com.example.campus360.domain.LocationsDataQuery
 import kotlin.math.exp
+import kotlin.math.floor
 
 @Preview
 @Composable
@@ -134,9 +135,20 @@ fun HeaderSection() {
                 )},
                 onSearch = {
                     val target = locations.find { it.name.equals(searchField.text, ignoreCase = true) }
-                    if (target != null)
+                    if (target != null && searchSuggestions.any { it.equals(searchField.text, ignoreCase = true) })
                         println("Searched for: ${target.name}")
                 },
+                onFiltersOpen = {
+                    houseFilter = 'H'
+                    println("Filters opened")
+                },
+                onClearFilters = {
+                    typeFilter = null
+                    houseFilter = null
+                    floorFilter = null
+                    println("Filters cleared")
+                },
+                filtersEmpty = listOf(typeFilter, houseFilter, floorFilter).all { it == null },
                 searchSuggestions = searchSuggestions,
                 widthFraction = 0.8f
             )

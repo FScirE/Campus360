@@ -8,12 +8,16 @@ import androidx.compose.foundation.text.KeyboardActionScope
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.FilterAlt
+import androidx.compose.material.icons.filled.FilterAltOff
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.MenuDefaults
@@ -39,11 +43,18 @@ import androidx.compose.ui.unit.dp
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SearchBar(
+    // Text input params
     value: TextFieldValue,
     onTextFieldChange: (TextFieldValue) -> Unit,
-    onDropdownItemClick: (String) -> Unit = {},
     onSearch: () -> Unit = {},
+    // Search suggestion params
+    onDropdownItemClick: (String) -> Unit = {},
     searchSuggestions: List<String> = emptyList(),
+    // Filter params
+    onFiltersOpen: (() -> Unit)? = null, // null or not determines if it has filtering enabled
+    onClearFilters: () -> Unit = {},
+    filtersEmpty: Boolean = true,
+    // Style params
     widthFraction: Float = 0.75f,
     background: Color = MaterialTheme.colorScheme.background
 ) {
@@ -58,11 +69,34 @@ fun SearchBar(
             value = value,
             onValueChange = onTextFieldChange,
             placeholder = { Text("Search for a room...") },
-            leadingIcon = { Icon(
-                imageVector = Icons.Default.Search,
-                contentDescription = null,
-                modifier = Modifier.clickable { onSearch() }
-            )},
+            leadingIcon = {
+                IconButton(onClick = { onSearch() }) {
+                    Icon(
+                        imageVector = Icons.Default.Search,
+                        contentDescription = "Search"
+                    )
+                }
+            },
+            trailingIcon = {
+                if (onFiltersOpen != null) {
+                    if (filtersEmpty) {
+                        IconButton(onClick = { onFiltersOpen() }) {
+                            Icon(
+                                imageVector = Icons.Default.FilterAlt,
+                                contentDescription = "Filter"
+                            )
+                        }
+                    }
+                    else {
+                        IconButton(onClick = { onClearFilters() }) {
+                            Icon(
+                                imageVector = Icons.Default.FilterAltOff,
+                                contentDescription = "Clear filters"
+                            )
+                        }
+                    }
+                }
+            },
             colors = TextFieldDefaults.colors(
                 unfocusedContainerColor = background,
                 focusedContainerColor = background,
@@ -79,6 +113,10 @@ fun SearchBar(
                 unfocusedLeadingIconColor = MaterialTheme.colorScheme.onSurface.copy(0.8f),
                 errorLeadingIconColor = MaterialTheme.colorScheme.onSurface.copy(0.8f),
 
+                focusedTrailingIconColor = MaterialTheme.colorScheme.onSurface.copy(0.8f),
+                unfocusedTrailingIconColor = MaterialTheme.colorScheme.onSurface.copy(0.8f),
+                errorTrailingIconColor = MaterialTheme.colorScheme.onSurface.copy(0.8f),
+
                 focusedIndicatorColor = Color.Transparent,
                 unfocusedIndicatorColor = Color.Transparent,
                 errorIndicatorColor = Color.Red
@@ -89,6 +127,7 @@ fun SearchBar(
             modifier = Modifier
                 .menuAnchor(MenuAnchorType.PrimaryEditable)
                 .onFocusChanged { isFocused = it.isFocused }
+                .fillMaxWidth()
                 .padding(bottom = 2.dp),
             keyboardOptions = KeyboardOptions.Default.copy(imeAction = ImeAction.Search),
             keyboardActions = KeyboardActions(onSearch = { onSearch() })
