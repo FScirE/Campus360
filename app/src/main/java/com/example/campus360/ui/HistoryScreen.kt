@@ -41,7 +41,8 @@ fun HistoryScreen() {
                 roomName = it.name,
                 houseName = it.house,
                 isRoom = it.type == LocationType.ROOM,
-                icon = it.type.icon
+                icon = it.type.icon,
+                onClick =  {println("Clicked on room: ${it.name}")} //placeholder until merged
             )
 
             Spacer(modifier = Modifier.height(12.dp))

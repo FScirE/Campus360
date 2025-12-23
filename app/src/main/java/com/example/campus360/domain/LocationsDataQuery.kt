@@ -16,19 +16,16 @@ object LocationsDataQuery {
 
     fun getFilteredLocations(
         nameFilter: String? = null,
+        typeFilter: LocationType? = null,
         houseFilter: Char? = null,
         floorFilter: Int? = null,
         emptyDefault: Boolean = false
     ): List<Location> {
-        if (
-            emptyDefault &&
-            nameFilter == null &&
-            houseFilter == null &&
-            floorFilter == null
-        )
+        if (emptyDefault && listOf(nameFilter, typeFilter, houseFilter, floorFilter).all { it == null })
             return emptyList()
         return LocationsData.getLocations().filter {
             (nameFilter == null || it.name.contains(nameFilter, ignoreCase = true)) &&
+            (typeFilter == null || it.type == typeFilter) &&
             (houseFilter == null || it.house == houseFilter) &&
             (floorFilter == null || it.floor == floorFilter)
         }
