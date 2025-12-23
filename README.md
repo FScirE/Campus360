@@ -35,11 +35,11 @@ Use
 
 [ ] US1
 
-[ ] US2
+[X] US2
 
 [ ] US3
 
-[ ] US4
+[X] US4
 
 [ ] US5
 

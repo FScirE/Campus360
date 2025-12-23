@@ -1,5 +1,6 @@
 package com.example.campus360.ui.screens
 
+import android.graphics.drawable.Icon
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -34,10 +35,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.ModifierLocalBeyondBoundsLayout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
@@ -61,6 +66,14 @@ fun OverviewScreen() {
     var imageSize by remember { mutableStateOf(Offset.Zero) }
 
     val locations = LocationsDataQuery.getFilteredLocations(houseFilter = selectedHouse, emptyDefault = true)
+
+    val specialLocations = mapOf(
+        LocationType.MULTISALEN to Offset(0.35f, 0.2f),
+        LocationType.SPACE_LAB to Offset(0.38f, 0.31f),
+        LocationType.CAFETERIA to Offset(0.35f, 0.38f),
+        LocationType.LIBRARY to Offset(0.41f, 0.55f),
+        LocationType.STUDENT_CAFE to Offset(0.48f, 0.58f)
+    )
 
     Column(
         modifier = Modifier.fillMaxSize(),
@@ -135,13 +148,19 @@ fun OverviewScreen() {
                     modifier = Modifier.matchParentSize()
                 )
 
+                // Draw icons for POI's in selected house
+                for (item in locations.filter { it.type != LocationType.ROOM && it.type != LocationType.GROUP_ROOM }) {
+                    val pos = getOffsetPosition(imagePos, imageSize, specialLocations[item.type]!!.x, specialLocations[item.type]!!.y)
+                    POIIcon(item.type.icon, pos, scale)
+                }
+
                 val jPos = getOffsetPosition(imagePos, imageSize, 0.36f, 0.34f)
                 val hPos = getOffsetPosition(imagePos, imageSize, 0.45f, 0.56f)
                 val gPos = getOffsetPosition(imagePos, imageSize, 0.54f, 0.72f)
 
-                BuildingButton("J", jPos) { selectedHouse = 'J' }
-                BuildingButton("H", hPos) { selectedHouse = 'H' }
-                BuildingButton("G", gPos) { selectedHouse = 'G' }
+                if (selectedHouse != 'J') BuildingButton("J", jPos, scale) { selectedHouse = 'J' }
+                if (selectedHouse != 'H') BuildingButton("H", hPos, scale) { selectedHouse = 'H' }
+                if (selectedHouse != 'G') BuildingButton("G", gPos, scale) { selectedHouse = 'G' }
             }
         }
 
@@ -176,8 +195,8 @@ fun OverviewScreen() {
 }
 
 @Composable
-fun BuildingButton(label: String, offset: Offset, onclick: () -> Unit) {
-    val size = 20
+fun BuildingButton(label: String, offset: Offset, scale: Float, onclick: () -> Unit) {
+    val size = 24
 
     Button(
         onClick = onclick,
@@ -186,7 +205,8 @@ fun BuildingButton(label: String, offset: Offset, onclick: () -> Unit) {
                 x = (offset.x - size / 2).dp,
                 y = (offset.y - size / 2).dp
             )
-            .size(size.dp),
+            .size(size.dp)
+            .scale(1 / scale),
         shape = CircleShape,
         contentPadding = PaddingValues(0.dp),
         colors = ButtonDefaults.buttonColors(
@@ -200,6 +220,24 @@ fun BuildingButton(label: String, offset: Offset, onclick: () -> Unit) {
             style = MaterialTheme.typography.labelSmall
         )
     }
+}
+
+@Composable
+fun POIIcon(icon: ImageVector, offset: Offset, scale: Float) {
+    val size = 20
+
+    androidx.compose.material3.Icon(
+        imageVector = icon,
+        contentDescription = "POI",
+        modifier = Modifier
+            .offset(
+                x = (offset.x - size / 2).dp,
+                y = (offset.y - size / 2).dp
+            )
+            .size(size.dp)
+            .scale(1 / scale),
+        tint = MaterialTheme.colorScheme.primary
+    )
 }
 
 @Composable
