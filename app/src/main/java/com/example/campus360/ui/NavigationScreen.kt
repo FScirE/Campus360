@@ -26,6 +26,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.Image
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.ModifierLocalBeyondBoundsLayout
+import androidx.compose.ui.res.painterResource
+import com.example.campus360.R
 
 
 @Composable
@@ -52,7 +58,7 @@ fun CurrentStep() {
     ) {
         Text(text = "Step 1 of 3", fontSize = 20.sp)
         Spacer(Modifier.height(height = 4.dp))
-        Text(text = "Room J1630 --> Multisalen")
+        Text(text = "Room J1630 ➝ Multisalen")
     }
 }
 
@@ -68,7 +74,56 @@ fun VisualNavigationCard() {
             .fillMaxHeight(0.8f)
             .border(1.dp, color = MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(8.dp))
     ) {
-
+        Column(
+            verticalArrangement = Arrangement.SpaceBetween,
+            modifier = Modifier
+                .fillMaxHeight()
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.software_department_entrance),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop, // or Fit if you want no cropping
+                    modifier = Modifier
+                        .fillMaxWidth().fillMaxHeight(0.7f)
+                )
+                HorizontalDivider(
+                    thickness = 1.dp,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                )
+                Text(
+                    text = "Entrance software department, house J, floor 2",
+                    fontSize = 10.sp,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier
+                        .padding(start = 12.dp)
+                )
+                Text(
+                    text = "Continue forward until...",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier
+                        .padding(start = 12.dp)
+                )
+            }
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 12.dp)
+            ) {
+                Text(
+                    text = "Swipe left for the next step ➝",
+                    fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+            }
+        }
     }
 }
 
