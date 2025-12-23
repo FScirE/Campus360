@@ -27,10 +27,12 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.fitInside
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.ModifierLocalBeyondBoundsLayout
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import com.example.campus360.R
 
 
@@ -38,12 +40,28 @@ import com.example.campus360.R
 fun NavigationScreen() {
     Column (
         horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.SpaceBetween,
+        modifier = Modifier
+            .fillMaxHeight()
+            .fillMaxWidth()
     ) {
-        CurrentStep()
-        Spacer(modifier = Modifier.height(height = 24.dp))
-        VisualNavigationCard()
-        Spacer(modifier = Modifier.height(height = 40.dp))
-        CurrentStepIndicator()
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier
+                .fillMaxWidth()
+        ) {
+            CurrentStep()
+            Spacer(modifier = Modifier.height(height = 24.dp))
+            VisualNavigationCard()
+        }
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier
+                .fillMaxWidth()
+        ) {
+            ArrowButtonNavigators()
+        }
+
     }
 }
 
@@ -128,6 +146,46 @@ fun VisualNavigationCard() {
 }
 
 @Composable
-fun CurrentStepIndicator() {
-
+fun ArrowButtonNavigators() {
+    Row (
+        horizontalArrangement = Arrangement.Center,
+        modifier = Modifier
+            .fillMaxWidth(0.7f)
+            .padding(bottom = 24.dp)
+    ) {
+        Card(
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surface,
+            ),
+            shape = RoundedCornerShape(8.dp),
+            modifier = Modifier
+                .border(1.dp, color = MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(8.dp))
+        ) {
+            Text(
+                text = "←",
+                fontWeight = FontWeight(600),
+                modifier = Modifier
+                    .padding(start = 8.dp, bottom = 4.dp, end = 8.dp)
+            )
+        }
+        Spacer(
+            modifier = Modifier
+                .width(width = 24.dp)
+        )
+        Card(
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surface,
+            ),
+            shape = RoundedCornerShape(8.dp),
+            modifier = Modifier
+                .border(1.dp, color = MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(8.dp))
+        ) {
+            Text(
+                text = "→",
+                fontWeight = FontWeight(600),
+                modifier = Modifier
+                    .padding(start = 8.dp, bottom = 4.dp, end = 8.dp)
+            )
+        }
+    }
 }
