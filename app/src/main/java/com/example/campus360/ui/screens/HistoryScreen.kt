@@ -1,4 +1,4 @@
-package com.example.campus360.ui
+package com.example.campus360.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.runtime.Composable
@@ -9,9 +9,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.*
-import com.example.campus360.domain.Location
 import com.example.campus360.domain.LocationType
 import com.example.campus360.domain.LocationsDataQuery
+import com.example.campus360.ui.RoomItemCard
 
 @Preview
 @Composable
@@ -42,7 +42,7 @@ fun HistoryScreen() {
                 houseName = it.house,
                 isRoom = it.type == LocationType.ROOM,
                 icon = it.type.icon,
-                onClick =  {println("Clicked on room: ${it.name}")} //placeholder until merged
+                onClick = { println("Clicked on room: ${it.name}") } //placeholder until merged
             )
 
             Spacer(modifier = Modifier.height(12.dp))
