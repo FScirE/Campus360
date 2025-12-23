@@ -58,7 +58,7 @@ fun RoomItemCard(roomName: String, houseName: Char, isRoom: Boolean, icon: Image
                             imageVector = icon ?: Icons.Default.Info,
                             contentDescription = null,
                             modifier = Modifier.size(32.dp),
-                            tint = MaterialTheme.colorScheme.onSurface
+                            tint = MaterialTheme.colorScheme.onSecondary
                         )
                     }
                 }

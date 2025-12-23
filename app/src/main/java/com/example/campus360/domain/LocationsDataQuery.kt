@@ -30,4 +30,10 @@ object LocationsDataQuery {
             (floorFilter == null || it.floor == floorFilter)
         }
     }
+
+    fun getLocation(
+        name: String
+    ): Location {
+        return LocationsData.getLocations().first { it.name == name }
+    }
 }

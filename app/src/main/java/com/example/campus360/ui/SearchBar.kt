@@ -1,5 +1,7 @@
 package com.example.campus360.ui
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -32,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -49,14 +52,15 @@ fun SearchBar(
     onSearch: () -> Unit = {},
     // Search suggestion params
     onDropdownItemClick: (String) -> Unit = {},
-    searchSuggestions: List<String> = emptyList(),
+    searchSuggestions: List<String>? = null, // null or not determines if it has search suggestions enabled
     // Filter params
     onFiltersOpen: (() -> Unit)? = null, // null or not determines if it has filtering enabled
     onClearFilters: () -> Unit = {},
     filtersEmpty: Boolean = true,
     // Style params
     widthFraction: Float = 0.75f,
-    background: Color = MaterialTheme.colorScheme.background
+    background: Color = MaterialTheme.colorScheme.background,
+    border: BorderStroke = BorderStroke(0.dp, Color.Transparent)
 ) {
     var isFocused by remember { mutableStateOf(false) }
 
@@ -123,23 +127,24 @@ fun SearchBar(
             ),
             shape = RoundedCornerShape(8.dp),
             singleLine = true,
-            isError = searchSuggestions.isEmpty(),
+            isError = searchSuggestions != null && searchSuggestions.isEmpty(),
             modifier = Modifier
                 .menuAnchor(MenuAnchorType.PrimaryEditable)
                 .onFocusChanged { isFocused = it.isFocused }
                 .fillMaxWidth()
-                .padding(bottom = 2.dp),
+                .padding(bottom = 2.dp)
+                .border(border, RoundedCornerShape(8.dp)),
             keyboardOptions = KeyboardOptions.Default.copy(imeAction = ImeAction.Search),
             keyboardActions = KeyboardActions(onSearch = { onSearch() })
         )
 
         ExposedDropdownMenu(
-            expanded = isFocused && !searchSuggestions.isEmpty() /*&& searchQuery != ""*/,
+            expanded = isFocused && (searchSuggestions != null && !searchSuggestions.isEmpty()) /*&& searchQuery != ""*/,
             onDismissRequest = {},
             shape = RoundedCornerShape(8.dp),
             containerColor = MaterialTheme.colorScheme.background
         ) {
-            searchSuggestions.forEach {
+            searchSuggestions?.forEach {
                 DropdownMenuItem(
                     text = { Text(it) },
                     onClick = { onDropdownItemClick(it) },

@@ -1,5 +1,6 @@
 package com.example.campus360.ui.screens
 
+import android.net.Uri
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.EaseInOut
 import androidx.compose.animation.core.tween
@@ -25,7 +26,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
+import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.navArgument
 
 @Composable
 fun BottomNavBar(navController: NavController, currentRoute: String?) {
@@ -93,9 +97,19 @@ fun MainScreen() {
             startDestination = Screens.SEARCH,
             modifier = Modifier.padding(innerPadding)
         ) {
-            composable(Screens.OVERVIEW) { OverviewScreen() }
-            composable(Screens.SEARCH) { SearchScreen() }
+            // Main screens
+            composable(Screens.OVERVIEW) { OverviewScreen { startNavigation(navController, it.name) } }
+            composable(Screens.SEARCH) { SearchScreen{ startNavigation(navController, it.name) } }
             composable(Screens.HISTORY) { HistoryScreen() }
+
+            // Navigation
+            composable("${Screens.STARTNAV}/{location}",listOf(
+                    navArgument("location") { type = NavType.StringType }
+            )) {
+                val locationString = it.arguments?.getString("location")
+                if (locationString != null)
+                    SetRoomScreen(locationString)
+            }
         }
     }
 }
@@ -142,4 +156,10 @@ object Screens {
     const val SEARCH = "search"
     const val OVERVIEW = "overview"
     const val HISTORY = "history"
+    const val STARTNAV = "setroomscreen"
+}
+
+fun startNavigation(navController: NavHostController, locationString: String) {
+    val encoded = Uri.encode(locationString)
+    navController.navigate("${Screens.STARTNAV}/$encoded")
 }

@@ -29,7 +29,7 @@ private val LightColorScheme = lightColorScheme(
     background = Gray90,
     surface = Color.White,
     onPrimary = Color.White,
-    onSecondary = Color.Black,
+    onSecondary = Gray20,
     onBackground = Gray80,
     onSurface = Gray40
     /* Other default colors to override

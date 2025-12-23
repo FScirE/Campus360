@@ -1,4 +1,10 @@
 [
+  { "name": "Library", "type": "LIBRARY", "house": "H", "floor": 3 },
+  { "name": "Multisalen", "type": "MULTISALEN", "house": "J", "floor": 1 },
+  { "name": "Ericsson Space Lab", "type": "SPACE_LAB", "house": "J", "floor": 2 },
+  { "name": "Student Cafeteria", "type": "STUDENT_CAFE", "house": "H", "floor": 3 },
+  { "name": "Cafeteria", "type": "CAFETERIA", "house": "J", "floor": 1 },
+
   { "name": "J1270", "type": "ROOM", "house": "J", "floor": 1 },
   { "name": "J1280", "type": "ROOM", "house": "J", "floor": 1 },
   { "name": "J1360", "type": "ROOM", "house": "J", "floor": 1 },
@@ -21,11 +27,5 @@
   { "name": "G312", "type": "ROOM", "house": "G", "floor": 3 },
   { "name": "G313", "type": "ROOM", "house": "G", "floor": 3 },
   { "name": "G321", "type": "ROOM", "house": "G", "floor": 3 },
-  { "name": "G323", "type": "ROOM", "house": "G", "floor": 3 },
-
-  { "name": "Library", "type": "LIBRARY", "house": "H", "floor": 3 },
-  { "name": "Multisalen", "type": "MULTISALEN", "house": "J", "floor": 1 },
-  { "name": "Ericsson Space Lab", "type": "SPACE_LAB", "house": "J", "floor": 2 },
-  { "name": "Student Cafeteria", "type": "STUDENT_CAFE", "house": "H", "floor": 3 },
-  { "name": "Cafeteria", "type": "CAFETERIA", "house": "J", "floor": 1 }
+  { "name": "G323", "type": "ROOM", "house": "G", "floor": 3 }
 ]

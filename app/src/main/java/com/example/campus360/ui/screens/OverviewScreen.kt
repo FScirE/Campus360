@@ -49,13 +49,18 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
+import androidx.navigation.NavHostController
 import com.example.campus360.R
+import com.example.campus360.domain.Location
 import com.example.campus360.domain.LocationType
 import com.example.campus360.domain.LocationsDataQuery
 import com.example.campus360.ui.RoomItemCard
 
 @Composable
-fun OverviewScreen() {
+fun OverviewScreen(
+    navigateCallback: (Location) -> Unit = {}
+) {
     var selectedHouse by rememberSaveable { mutableStateOf<Char?>(null) }
 
     var scale by remember { mutableFloatStateOf(1f) }
@@ -185,7 +190,7 @@ fun OverviewScreen() {
                     houseName = it.house,
                     isRoom = it.type == LocationType.ROOM,
                     icon = it.type.icon,
-                    onClick = { println("Clicked on room: ${it.name}") } //placeholder until merged
+                    onClick = { navigateCallback(it) }
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))

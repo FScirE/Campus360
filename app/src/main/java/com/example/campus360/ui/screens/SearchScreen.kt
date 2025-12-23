@@ -29,26 +29,32 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.campus360.domain.Location
 import com.example.campus360.domain.LocationType
 import com.example.campus360.domain.LocationsDataQuery
 import com.example.campus360.ui.RoomItemCard
+import com.example.campus360.ui.SearchBar
 
 @Preview
 @Composable
-fun SearchScreen() {
+fun SearchScreen(
+    navigateCallback: (Location) -> Unit = {}
+) {
     Column(
         modifier = Modifier
             .fillMaxSize()
             //.background(Color(0xfff2f2f2)) // Use color theme later
     ) {
-        HeaderSection()
-        PopularSection()
+        HeaderSection(navigateCallback)
+        PopularSection(navigateCallback)
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HeaderSection() {
+fun HeaderSection(
+    navigateCallback: (Location) -> Unit
+) {
     var searchField by remember { mutableStateOf(TextFieldValue("")) }
 
     var typeFilter: LocationType? by remember { mutableStateOf(null) }
@@ -102,7 +108,7 @@ fun HeaderSection() {
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            com.example.campus360.ui.SearchBar(
+            SearchBar(
                 value = searchField,
                 onTextFieldChange = { searchField = it },
                 onDropdownItemClick = {
@@ -115,12 +121,9 @@ fun HeaderSection() {
                     val target =
                         locations.find { it.name.equals(searchField.text, ignoreCase = true) }
                     if (target != null && searchSuggestions.any {
-                            it.equals(
-                                searchField.text,
-                                ignoreCase = true
-                            )
-                        })
-                        println("Searched for: ${target.name}")
+                        it.equals(searchField.text, ignoreCase = true)
+                    })
+                        navigateCallback(target)
                 },
                 onFiltersOpen = {
                     houseFilter = 'H'
@@ -141,7 +144,9 @@ fun HeaderSection() {
 }
 
 @Composable
-fun PopularSection() {
+fun PopularSection(
+    navigateCallback: (Location) -> Unit
+) {
     val popularRooms = LocationsDataQuery.getPOIs()
 
     Column(
@@ -170,7 +175,7 @@ fun PopularSection() {
                     houseName = it.house,
                     isRoom = it.type == LocationType.ROOM,
                     icon = it.type.icon,
-                    onClick = { println("Clicked on room: ${it.name}") } //placeholder until merged
+                    onClick = { navigateCallback(it) }
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))
