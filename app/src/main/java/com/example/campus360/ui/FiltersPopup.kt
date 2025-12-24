@@ -213,8 +213,7 @@ fun <T> FilterDropdown(
 
                 focusedIndicatorColor = Color.Transparent,
                 unfocusedIndicatorColor = Color.Transparent,
-            ),
-            textStyle = MaterialTheme.typography.bodyMedium
+            )
         )
 
         ExposedDropdownMenu(
