@@ -1,5 +1,9 @@
 package com.example.campus360.ui.screens
 
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -17,10 +21,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.QrCodeScanner
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -28,8 +29,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -39,12 +38,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import com.example.campus360.domain.Location
 import com.example.campus360.domain.LocationsDataQuery
+import com.example.campus360.domain.QRUrlsDataQuery
+import com.example.campus360.ui.QRScannerPopup
 import com.example.campus360.ui.SearchBar
 
 @Composable
@@ -87,6 +90,16 @@ fun SelectedDestination(
 @Composable
 fun EnterRoom() {
     var searchQuery by remember { mutableStateOf(TextFieldValue("")) }
+
+    val context = LocalContext.current
+    var qrScannerOpen by remember { mutableStateOf(false) }
+    val cameraPermission = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) {
+        granted ->
+        if (granted)
+            qrScannerOpen = true
+    }
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -141,7 +154,20 @@ fun EnterRoom() {
                     .fillMaxWidth(0.75f)
                     .height(52.dp)
                     .border(1.dp, color = MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(8.dp))
-                    .clickable { println("Scan QR") }
+                    .clickable {
+                        // From docs
+                        when {
+                            ContextCompat.checkSelfPermission(
+                                context,
+                                Manifest.permission.CAMERA
+                            ) == PackageManager.PERMISSION_GRANTED -> {
+                                qrScannerOpen = true // Open if already given permissions
+                            }
+                            else -> {
+                                cameraPermission.launch(Manifest.permission.CAMERA) // Request permission
+                            }
+                        }
+                    }
             ) {
                 Row(
                     horizontalArrangement = Arrangement.Center,
@@ -177,5 +203,15 @@ fun EnterRoom() {
                 modifier = Modifier.fillMaxWidth(0.75f)
             )
         }
+
+        QRScannerPopup(
+            open = qrScannerOpen,
+            onScanned = { url ->
+                val roomName = QRUrlsDataQuery.getRoom(url)
+                println("Scanned Room QR: $roomName")
+                qrScannerOpen = false
+            },
+            onDismiss = { qrScannerOpen = false }
+        )
     }
 }

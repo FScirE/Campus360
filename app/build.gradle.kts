@@ -64,7 +64,17 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+
     implementation("androidx.room:room-runtime:2.8.4")
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.navigation:navigation-compose:2.9.6")
+
+    implementation ("com.google.mlkit:barcode-scanning:17.3.0")
+
+    implementation ("androidx.camera:camera-core:1.5.2")
+    implementation ("androidx.camera:camera-camera2:1.5.2")
+    implementation ("androidx.camera:camera-lifecycle:1.5.2")
+    implementation ("androidx.camera:camera-view:1.5.2")
+
+    implementation ("androidx.lifecycle:lifecycle-viewmodel-compose:2.6.1")
 }
