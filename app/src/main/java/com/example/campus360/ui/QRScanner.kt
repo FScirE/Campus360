@@ -1,7 +1,9 @@
 package com.example.campus360.ui
 
 import android.view.ViewGroup
+import androidx.camera.core.Camera
 import androidx.camera.core.CameraSelector
+import androidx.camera.core.ExperimentalGetImage
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
@@ -105,6 +107,7 @@ fun QRScannerPopup(
     }
 }
 
+@androidx.annotation.OptIn(ExperimentalGetImage::class)
 @Composable
 fun QRScanner(
     onScanned: (String) -> Unit
@@ -123,6 +126,16 @@ fun QRScanner(
 
         val localContext = LocalContext.current
         val lifecycleOwner = LocalLifecycleOwner.current
+        var cameraProvider: ProcessCameraProvider? = remember { null }
+
+        // Ensure cameras close when QR scanner closes
+        DisposableEffect(
+            cameraProvider
+        ) {
+            onDispose {
+                cameraProvider?.unbindAll()
+            }
+        }
 
         AndroidView(
             factory = { context ->
@@ -142,7 +155,7 @@ fun QRScanner(
 
                 cameraProviderFuture.addListener({
                     // Get camera and barcode scanner
-                    val cameraProvider: ProcessCameraProvider = cameraProviderFuture.get()
+                    cameraProvider = cameraProviderFuture.get()
                     val barcodeScanner = BarcodeScanning.getClient(
                         BarcodeScannerOptions.Builder()
                             .setBarcodeFormats(Barcode.FORMAT_QR_CODE)
@@ -155,7 +168,7 @@ fun QRScanner(
                         .build()
                         .also {
                             it.setAnalyzer(
-                                Executors.newSingleThreadExecutor()
+                                ContextCompat.getMainExecutor(localContext)
                             ) { imageProxy ->
                                 // Barcode analyzer logic
                                 val image = imageProxy.image ?: return@setAnalyzer
@@ -169,6 +182,7 @@ fun QRScanner(
                                         val code = codes.firstOrNull()
                                         if (code != null) {
                                             val value = code.rawValue ?: ""
+                                            it.clearAnalyzer()
                                             onScanned(value) // Return scanned value
                                         }
                                     }
