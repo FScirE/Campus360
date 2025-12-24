@@ -10,12 +10,11 @@ import androidx.compose.material.icons.filled.Room
 import androidx.compose.material.icons.filled.VideogameAsset
 import androidx.compose.ui.graphics.vector.ImageVector
 
-enum class LocationType(val icon: ImageVector) {
-    ROOM (Icons.Default.Room),
-    GROUP_ROOM (Icons.Default.Group),
-    LIBRARY (Icons.AutoMirrored.Default.MenuBook),
-    SPACE_LAB (Icons.Default.VideogameAsset),
-    CAFETERIA (Icons.Default.Restaurant),
-    STUDENT_CAFE (Icons.Default.LocalCafe),
-    MULTISALEN (Icons.Default.Groups)
+enum class LocationType(val icon: ImageVector, val text: String) {
+    ROOM (Icons.Default.Room, "Room"),
+    GROUP_ROOM (Icons.Default.Group, "Group room"),
+    LIBRARY (Icons.AutoMirrored.Default.MenuBook, "Library"),
+    SPACE_LAB (Icons.Default.VideogameAsset, "Space lab"),
+    CAFETERIA (Icons.Default.Restaurant, "Cafeteria"),
+    MULTISALEN (Icons.Default.Groups, "Multisalen")
 }

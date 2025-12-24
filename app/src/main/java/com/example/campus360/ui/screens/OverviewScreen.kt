@@ -73,11 +73,11 @@ fun OverviewScreen(
     val locations = LocationsDataQuery.getFilteredLocations(houseFilter = selectedHouse, emptyDefault = true)
 
     val specialLocations = mapOf(
-        LocationType.MULTISALEN to Offset(0.35f, 0.2f),
-        LocationType.SPACE_LAB to Offset(0.38f, 0.31f),
-        LocationType.CAFETERIA to Offset(0.35f, 0.38f),
-        LocationType.LIBRARY to Offset(0.41f, 0.55f),
-        LocationType.STUDENT_CAFE to Offset(0.48f, 0.58f)
+        "Multisalen" to Offset(0.35f, 0.2f),
+        "Ericsson Space Lab" to Offset(0.38f, 0.31f),
+        "Cafeteria" to Offset(0.35f, 0.38f),
+        "Library" to Offset(0.41f, 0.55f),
+        "Student Cafeteria" to Offset(0.48f, 0.58f)
     )
 
     Column(
@@ -155,7 +155,7 @@ fun OverviewScreen(
 
                 // Draw icons for POI's in selected house
                 for (item in locations.filter { it.type != LocationType.ROOM && it.type != LocationType.GROUP_ROOM }) {
-                    val pos = getOffsetPosition(imagePos, imageSize, specialLocations[item.type]!!.x, specialLocations[item.type]!!.y)
+                    val pos = getOffsetPosition(imagePos, imageSize, specialLocations[item.name]!!.x, specialLocations[item.name]!!.y)
                     POIIcon(item.type.icon, pos, scale)
                 }
 

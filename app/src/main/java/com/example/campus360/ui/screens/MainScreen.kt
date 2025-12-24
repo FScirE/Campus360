@@ -99,12 +99,12 @@ fun MainScreen() {
         ) {
             // Main screens
             composable(Screens.OVERVIEW) { OverviewScreen { startNavigation(navController, it.name) } }
-            composable(Screens.SEARCH) { SearchScreen{ startNavigation(navController, it.name) } }
+            composable(Screens.SEARCH) { SearchScreen { startNavigation(navController, it.name) } }
             composable(Screens.HISTORY) { HistoryScreen() }
 
             // Navigation
             composable("${Screens.STARTNAV}/{location}",listOf(
-                    navArgument("location") { type = NavType.StringType }
+                navArgument("location") { type = NavType.StringType }
             )) {
                 val locationString = it.arguments?.getString("location")
                 if (locationString != null)

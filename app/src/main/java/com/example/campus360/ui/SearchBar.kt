@@ -142,7 +142,7 @@ fun SearchBar(
             expanded = isFocused && (searchSuggestions != null && !searchSuggestions.isEmpty()) /*&& searchQuery != ""*/,
             onDismissRequest = {},
             shape = RoundedCornerShape(8.dp),
-            containerColor = MaterialTheme.colorScheme.background
+            containerColor = background
         ) {
             searchSuggestions?.forEach {
                 DropdownMenuItem(
