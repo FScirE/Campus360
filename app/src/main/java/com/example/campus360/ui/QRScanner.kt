@@ -58,8 +58,7 @@ fun QRScannerPopup(
 ) {
     if (open) {
         BasicAlertDialog(
-            onDismissRequest = onDismiss,
-            modifier = Modifier.fillMaxHeight()
+            onDismissRequest = onDismiss
         ) {
             Surface(
                 modifier = Modifier
