@@ -47,6 +47,7 @@ import com.google.mlkit.vision.barcode.BarcodeScannerOptions
 import com.google.mlkit.vision.barcode.BarcodeScanning
 import com.google.mlkit.vision.barcode.common.Barcode
 import com.google.mlkit.vision.common.InputImage
+import java.util.concurrent.Executor
 import java.util.concurrent.Executors
 
 // Remember to ask for camera permissions before using this
@@ -168,7 +169,7 @@ fun QRScanner(
                         .build()
                         .also {
                             it.setAnalyzer(
-                                ContextCompat.getMainExecutor(localContext)
+                                Executors.newSingleThreadExecutor()
                             ) { imageProxy ->
                                 // Barcode analyzer logic
                                 val image = imageProxy.image ?: return@setAnalyzer
@@ -182,8 +183,8 @@ fun QRScanner(
                                         val code = codes.firstOrNull()
                                         if (code != null) {
                                             val value = code.rawValue ?: ""
-                                            it.clearAnalyzer()
                                             onScanned(value) // Return scanned value
+                                            it.clearAnalyzer()
                                         }
                                     }
                                     .addOnCompleteListener { imageProxy.close() }
