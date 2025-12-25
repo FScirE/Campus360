@@ -1,7 +1,5 @@
 package com.example.campus360.ui
 
-import android.view.ViewGroup
-import androidx.camera.core.Camera
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ExperimentalGetImage
 import androidx.camera.core.ImageAnalysis
@@ -14,11 +12,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -31,10 +27,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -47,7 +40,6 @@ import com.google.mlkit.vision.barcode.BarcodeScannerOptions
 import com.google.mlkit.vision.barcode.BarcodeScanning
 import com.google.mlkit.vision.barcode.common.Barcode
 import com.google.mlkit.vision.common.InputImage
-import java.util.concurrent.Executor
 import java.util.concurrent.Executors
 
 // Remember to ask for camera permissions before using this
@@ -146,15 +138,17 @@ fun QRScanner(
                 previewView.scaleType = PreviewView.ScaleType.FILL_CENTER
                 previewView.implementationMode = PreviewView.ImplementationMode.COMPATIBLE
 
-                // Set camera parameters
+                // Set camera parameters and create listenable future
                 val cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA
                 val cameraProviderFuture = ProcessCameraProvider.getInstance(localContext)
 
-                val preview = Preview.Builder().build().also {
-                    it.surfaceProvider = previewView.surfaceProvider
-                }
+                // Create camera preview on previewView
+                val preview = Preview.Builder().build()
+                preview.surfaceProvider = previewView.surfaceProvider
 
+                // Create QR scanner when camera is set up
                 cameraProviderFuture.addListener({
+
                     // Get camera and barcode scanner
                     cameraProvider = cameraProviderFuture.get()
                     val barcodeScanner = BarcodeScanning.getClient(
@@ -163,33 +157,36 @@ fun QRScanner(
                             .build()
                     )
 
-                    // Create image analyzer
+                    // Create image analyzer, only process one image at a time
                     val imageAnalysis: ImageAnalysis = ImageAnalysis.Builder()
                         .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
                         .build()
-                        .also {
-                            it.setAnalyzer(
-                                Executors.newSingleThreadExecutor()
-                            ) { imageProxy ->
-                                // Barcode analyzer logic
-                                val image = imageProxy.image ?: return@setAnalyzer
-                                val inputImage = InputImage.fromMediaImage(
-                                    image,
-                                    imageProxy.imageInfo.rotationDegrees
-                                )
-                                barcodeScanner.process(inputImage)
-                                    .addOnSuccessListener { codes ->
-                                        // Return string if QR code found
-                                        val code = codes.firstOrNull()
-                                        if (code != null) {
-                                            val value = code.rawValue ?: ""
-                                            onScanned(value) // Return scanned value
-                                            it.clearAnalyzer()
-                                        }
-                                    }
-                                    .addOnCompleteListener { imageProxy.close() }
+
+                    // Set image analyzer to run QR scanner on its own thread
+                    imageAnalysis.setAnalyzer(
+                        Executors.newSingleThreadExecutor()
+                    ) { imageProxy ->
+
+                        // Get image
+                        val image = imageProxy.image ?: return@setAnalyzer
+                        val inputImage = InputImage.fromMediaImage(
+                            image,
+                            imageProxy.imageInfo.rotationDegrees
+                        )
+
+                        // Process image for QR code
+                        barcodeScanner.process(inputImage)
+                            .addOnSuccessListener { codes ->
+                                // Return string only if QR code found
+                                val code = codes.firstOrNull()
+                                if (code != null) {
+                                    val value = code.rawValue ?: ""
+                                    onScanned(value) // Return scanned value
+                                    imageAnalysis.clearAnalyzer()
+                                }
                             }
-                        }
+                            .addOnCompleteListener { imageProxy.close() }
+                    }
 
                     // Create camera lifecycle
                     cameraProvider.unbindAll()
