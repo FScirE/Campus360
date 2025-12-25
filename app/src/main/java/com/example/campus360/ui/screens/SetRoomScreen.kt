@@ -39,9 +39,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.example.campus360.domain.LocationType
+import com.example.campus360.ui.FiltersPopup
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.example.campus360.domain.Location
@@ -52,13 +55,14 @@ import com.example.campus360.ui.SearchBar
 
 @Composable
 fun SetRoomScreen(
-    locationString: String
+    locationString: String,
+    navigateCallback: (Location) -> Unit = {}
 ) {
     val goalLocation = LocationsDataQuery.getLocation(locationString)
 
     Column {
         SelectedDestination(goalLocation)
-        EnterRoom()
+        EnterRoom(navigateCallback)
     }
 }
 
@@ -88,8 +92,22 @@ fun SelectedDestination(
 }
 
 @Composable
-fun EnterRoom() {
+fun EnterRoom( navigateCallback: (Location) -> Unit) {
     var searchQuery by remember { mutableStateOf(TextFieldValue("")) }
+
+    var typeFilter: LocationType? by remember { mutableStateOf(null) }
+    var houseFilter: Char? by remember { mutableStateOf(null) }
+    var floorFilter: Int? by remember { mutableStateOf(null) }
+    var filtersOpen by remember { mutableStateOf(false) }
+
+    val locations = LocationsDataQuery.getAllLocations()
+    val filtered = LocationsDataQuery.getFilteredLocations(
+        nameFilter = searchQuery.text,
+        typeFilter = typeFilter,
+        houseFilter = houseFilter,
+        floorFilter = floorFilter,
+    )
+    val searchSuggestions = filtered.map { it.name }
 
     val context = LocalContext.current
     var qrScannerOpen by remember { mutableStateOf(false) }
@@ -118,8 +136,44 @@ fun EnterRoom() {
         SearchBar(
             value = searchQuery,
             onTextFieldChange = { searchQuery = it },
+            onDropdownItemClick = {
+                searchQuery = TextFieldValue(text = it, selection = TextRange(it.length))
+                val target = locations.find { loc -> loc.name.equals(it, ignoreCase = true) }
+                if (target != null) navigateCallback(target)
+            },
+            onSearch = {
+                val target =
+                    locations.find { it.name.equals(searchQuery.text, ignoreCase = true) }
+                if (target != null && searchSuggestions.any {
+                        it.equals(searchQuery.text, ignoreCase = true)
+                    })
+                    navigateCallback(target)
+            },
+            onFiltersOpen = {
+                filtersOpen = true
+            },
+            onClearFilters = {
+                typeFilter = null
+                houseFilter = null
+                floorFilter = null
+            },
+            filtersEmpty = listOf(typeFilter, houseFilter, floorFilter).all { it == null },
+            searchSuggestions = searchSuggestions,
+            widthFraction = 0.8f,
             background = MaterialTheme.colorScheme.surface,
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary)
+        )
+
+        FiltersPopup(
+            open = filtersOpen,
+            onConfirm = {
+                    type: LocationType?, house: Char?, floor: Int? ->
+                typeFilter = type
+                houseFilter = house
+                floorFilter = floor
+                filtersOpen = false
+            },
+            onDismiss = { filtersOpen = false }
         )
 
         Box(

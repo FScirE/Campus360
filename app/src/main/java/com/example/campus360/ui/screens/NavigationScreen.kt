@@ -30,7 +30,7 @@ import com.example.campus360.R
 
 
 @Composable
-fun NavigationScreen() {
+fun NavigationScreen(destination: String? , current: String?) {
     Column (
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceBetween,

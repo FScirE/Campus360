@@ -107,8 +107,22 @@ fun MainScreen() {
                 navArgument("location") { type = NavType.StringType }
             )) {
                 val locationString = it.arguments?.getString("location")
-                if (locationString != null)
-                    SetRoomScreen(locationString)
+                if (locationString != null) {
+                    SetRoomScreen(locationString) { room ->
+                        val encodedDestination = Uri.encode(locationString)
+                        val encodedCurrent = Uri.encode(room.name)
+                        navController.navigate("${Screens.NAVIGATION}/$encodedDestination/$encodedCurrent")
+                    }
+                }
+            }
+            composable("${Screens.NAVIGATION}/{destination}/{current}", listOf(
+                navArgument("destination") { type = NavType.StringType },
+                navArgument("current") { type = NavType.StringType }
+            )) {
+                val destination = it.arguments?.getString("destination")
+                val current = it.arguments?.getString("current")
+                if (destination != null && current != null)
+                    NavigationScreen(destination, current)
             }
         }
     }
@@ -157,6 +171,7 @@ object Screens {
     const val OVERVIEW = "overview"
     const val HISTORY = "history"
     const val STARTNAV = "setroomscreen"
+    const val NAVIGATION = "navigation"
 }
 
 fun startNavigation(navController: NavHostController, locationString: String) {
