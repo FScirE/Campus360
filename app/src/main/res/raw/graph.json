@@ -1,0 +1,88 @@
+{
+  "nodes": [
+    {
+      "name": "O",
+      "locations": [
+        "Outside"
+      ]
+    },
+
+    {
+      "name": "JA",
+      "locations": [
+        "Cafeteria",
+        "J1270",
+        "J1280"
+      ]
+    },
+    {
+      "name": "JB",
+      "locations": [
+        "Multisalen",
+        "J1610",
+        "J1620",
+        "J1630",
+        "J1640",
+        "J1650"
+      ]
+    },
+    {
+      "name": "JC",
+      "locations": [
+        "Ericsson Space Lab"
+      ]
+    },
+
+    {
+      "name": "HA",
+      "locations": [
+        "Library"
+      ]
+    },
+    {
+      "name": "HB",
+      "locations": [
+        "Student Cafeteria",
+        "H313"
+      ]
+    },
+    {
+      "name": "HC",
+      "locations": [
+        "H320",
+        "H321",
+        "H322"
+      ]
+    },
+
+    {
+      "name": "GA",
+      "locations": [
+        "G220",
+        "G226",
+        "G227",
+        "G228",
+        "G229"
+      ]
+    },
+    {
+      "name": "GB",
+      "locations": [
+        "G312",
+        "G313",
+        "G321",
+        "G323"
+      ]
+    }
+  ],
+  "edges": [
+    { "from": "O", "to": "JA", "weight": 1, "image": "J_FLOOR_1_ENTRANCE" },
+    { "from": "O", "to": "HA", "weight": 1, "image": "H_FLOOR_1_ENTRANCE" },
+    { "from": "O", "to": "GA", "weight": 1, "image": "G_FLOOR_2_ENTRANCE_BACK" },
+
+    { "from": "JA", "to": "JB", "weight": 2, "image": "J_FLOOR_1" },
+    { "from": "JB", "to": "JA", "weight": 2, "image": "J_FLOOR_1" },
+    { "from": "JA", "to": "JC", "weight": 3, "image": "J_FLOOR_1_TO_J_FLOOR_2" },
+    { "from": "JC", "to": "JA", "weight": 2, "image": "J_FLOOR_2_TO_J_FLOOR_1" }
+  ]
+}

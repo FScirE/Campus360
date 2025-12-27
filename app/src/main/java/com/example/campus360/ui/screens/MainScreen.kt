@@ -108,9 +108,9 @@ fun MainScreen() {
             )) {
                 val locationString = it.arguments?.getString("location")
                 if (locationString != null) {
-                    SetRoomScreen(locationString) { room ->
+                    SetRoomScreen(locationString) { roomName ->
                         val encodedDestination = Uri.encode(locationString)
-                        val encodedCurrent = Uri.encode(room.name)
+                        val encodedCurrent = Uri.encode(roomName)
                         navController.navigate("${Screens.NAVIGATION}/$encodedDestination/$encodedCurrent")
                     }
                 }

@@ -1,4 +1,4 @@
-package com.example.campus360.domain
+package com.example.campus360.domain.location
 
 class Location (
     val name: String,

@@ -1,7 +1,6 @@
-package com.example.campus360.domain
+package com.example.campus360.domain.location
 
 import com.example.campus360.data.LocationsData
-import kotlin.math.floor
 
 object LocationsDataQuery {
     fun getAllLocations(): List<Location> {

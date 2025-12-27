@@ -1,5 +1,6 @@
 package com.example.campus360.ui.screens
 
+import android.content.res.Resources
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -24,13 +25,16 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.Image
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import com.example.campus360.R
 
-
 @Composable
-fun NavigationScreen(destination: String? , current: String?) {
+fun NavigationScreen(
+    destination: String,
+    current: String
+) {
     Column (
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceBetween,
@@ -75,6 +79,7 @@ fun CurrentStep() {
 
 @Composable
 fun VisualNavigationCard() {
+    val context = LocalContext.current
     Card(
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface,
@@ -83,7 +88,11 @@ fun VisualNavigationCard() {
         modifier = Modifier
             .fillMaxWidth(0.8f)
             .fillMaxHeight(0.8f)
-            .border(1.dp, color = MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(8.dp))
+            .border(
+                1.dp,
+                color = MaterialTheme.colorScheme.primary,
+                shape = RoundedCornerShape(8.dp)
+            )
     ) {
         Column(
             verticalArrangement = Arrangement.SpaceBetween,
@@ -99,7 +108,8 @@ fun VisualNavigationCard() {
                     contentDescription = null,
                     contentScale = ContentScale.Crop, // or Fit if you want no cropping
                     modifier = Modifier
-                        .fillMaxWidth().fillMaxHeight(0.7f)
+                        .fillMaxWidth()
+                        .fillMaxHeight(0.7f)
                 )
                 HorizontalDivider(
                     thickness = 1.dp,

@@ -29,9 +29,9 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.campus360.domain.Location
-import com.example.campus360.domain.LocationType
-import com.example.campus360.domain.LocationsDataQuery
+import com.example.campus360.domain.location.Location
+import com.example.campus360.domain.location.LocationType
+import com.example.campus360.domain.location.LocationsDataQuery
 import com.example.campus360.ui.FiltersPopup
 import com.example.campus360.ui.RoomItemCard
 import com.example.campus360.ui.SearchBar
@@ -121,8 +121,7 @@ fun HeaderSection(
                     )
                 },
                 onSearch = {
-                    val target =
-                        locations.find { it.name.equals(searchField.text, ignoreCase = true) }
+                    val target = locations.find { it.name.equals(searchField.text, ignoreCase = true) }
                     if (target != null && searchSuggestions.any {
                         it.equals(searchField.text, ignoreCase = true)
                     })

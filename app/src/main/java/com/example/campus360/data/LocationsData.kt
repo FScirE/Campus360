@@ -1,9 +1,9 @@
 package com.example.campus360.data
 
 import android.content.Context
-import com.example.campus360.domain.Location
+import com.example.campus360.domain.location.Location
 import com.example.campus360.R
-import com.example.campus360.domain.LocationType
+import com.example.campus360.domain.location.LocationType
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -19,7 +19,7 @@ object LocationsData {
                 jsonObject.getString("name"),
                 LocationType.valueOf(jsonObject.getString("type")),
                 jsonObject.getString("house")[0],
-                jsonObject.get("floor") as Int
+                jsonObject.getInt("floor")
             ))
         }
     }

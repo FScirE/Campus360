@@ -9,8 +9,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.*
-import com.example.campus360.domain.LocationType
-import com.example.campus360.domain.LocationsDataQuery
+import com.example.campus360.domain.location.LocationType
+import com.example.campus360.domain.location.LocationsDataQuery
 import com.example.campus360.ui.RoomItemCard
 
 @Preview

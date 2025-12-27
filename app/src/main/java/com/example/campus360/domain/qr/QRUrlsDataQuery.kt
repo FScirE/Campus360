@@ -1,4 +1,4 @@
-package com.example.campus360.domain
+package com.example.campus360.domain.qr
 
 import com.example.campus360.data.QRUrlsData
 

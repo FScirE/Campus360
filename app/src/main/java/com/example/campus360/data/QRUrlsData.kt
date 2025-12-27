@@ -2,9 +2,6 @@ package com.example.campus360.data
 
 import android.content.Context
 import com.example.campus360.R
-import com.example.campus360.domain.Location
-import com.example.campus360.domain.LocationType
-import org.json.JSONArray
 import org.json.JSONObject
 
 object QRUrlsData {

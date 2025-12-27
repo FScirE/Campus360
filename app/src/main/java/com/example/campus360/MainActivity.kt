@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import com.example.campus360.data.Graph
 import com.example.campus360.data.LocationsData
 import com.example.campus360.data.QRUrlsData
 import com.example.campus360.ui.screens.MainScreen
@@ -15,6 +16,7 @@ class MainActivity : ComponentActivity() {
 
         LocationsData.load(this)
         QRUrlsData.load(this)
+        Graph.load(this)
 
         enableEdgeToEdge()
         setContent {

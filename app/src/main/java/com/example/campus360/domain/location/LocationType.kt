@@ -1,10 +1,9 @@
-package com.example.campus360.domain
+package com.example.campus360.domain.location
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Group
 import androidx.compose.material.icons.filled.Groups
-import androidx.compose.material.icons.filled.LocalCafe
 import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material.icons.filled.Room
 import androidx.compose.material.icons.filled.VideogameAsset

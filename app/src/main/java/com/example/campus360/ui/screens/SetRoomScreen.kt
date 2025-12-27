@@ -26,43 +26,40 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.toLowerCase
 import androidx.compose.ui.unit.dp
-import com.example.campus360.domain.LocationType
+import com.example.campus360.domain.location.LocationType
 import com.example.campus360.ui.FiltersPopup
-import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
-import com.example.campus360.domain.Location
-import com.example.campus360.domain.LocationsDataQuery
-import com.example.campus360.domain.QRUrlsDataQuery
+import com.example.campus360.domain.location.Location
+import com.example.campus360.domain.location.LocationsDataQuery
+import com.example.campus360.domain.qr.QRUrlsDataQuery
 import com.example.campus360.ui.QRScannerPopup
 import com.example.campus360.ui.SearchBar
 
 @Composable
 fun SetRoomScreen(
     locationString: String,
-    navigateCallback: (Location) -> Unit = {}
+    setStartCallback: (String) -> Unit = {}
 ) {
     val goalLocation = LocationsDataQuery.getLocation(locationString)
 
     Column {
         SelectedDestination(goalLocation)
-        EnterRoom(navigateCallback)
+        EnterRoom(setStartCallback)
     }
 }
 
@@ -92,7 +89,7 @@ fun SelectedDestination(
 }
 
 @Composable
-fun EnterRoom( navigateCallback: (Location) -> Unit) {
+fun EnterRoom( setStartCallback: (String) -> Unit) {
     var searchQuery by remember { mutableStateOf(TextFieldValue("")) }
 
     var typeFilter: LocationType? by remember { mutableStateOf(null) }
@@ -107,7 +104,7 @@ fun EnterRoom( navigateCallback: (Location) -> Unit) {
         houseFilter = houseFilter,
         floorFilter = floorFilter,
     )
-    val searchSuggestions = filtered.map { it.name }
+    val searchSuggestions = listOf("Outside") + filtered.map { it.name }
 
     val context = LocalContext.current
     var qrScannerOpen by remember { mutableStateOf(false) }
@@ -137,17 +134,14 @@ fun EnterRoom( navigateCallback: (Location) -> Unit) {
             value = searchQuery,
             onTextFieldChange = { searchQuery = it },
             onDropdownItemClick = {
-                searchQuery = TextFieldValue(text = it, selection = TextRange(it.length))
-                val target = locations.find { loc -> loc.name.equals(it, ignoreCase = true) }
-                if (target != null) navigateCallback(target)
+                searchQuery = TextFieldValue(
+                    text = it,
+                    selection = TextRange(it.length)
+                )
             },
             onSearch = {
-                val target =
-                    locations.find { it.name.equals(searchQuery.text, ignoreCase = true) }
-                if (target != null && searchSuggestions.any {
-                        it.equals(searchQuery.text, ignoreCase = true)
-                    })
-                    navigateCallback(target)
+                if (searchSuggestions.any { it.equals(searchQuery.text, ignoreCase = true) })
+                    setStartCallback(searchQuery.text)
             },
             onFiltersOpen = {
                 filtersOpen = true
@@ -263,6 +257,11 @@ fun EnterRoom( navigateCallback: (Location) -> Unit) {
             onScanned = { url ->
                 val roomName = QRUrlsDataQuery.getRoom(url)
                 println("Scanned Room QR: $roomName")
+
+                val target = locations.find { it.name.equals(roomName, ignoreCase = true) }
+                if (target != null)
+                    setStartCallback(target.name)
+
                 qrScannerOpen = false
             },
             onDismiss = { qrScannerOpen = false }
