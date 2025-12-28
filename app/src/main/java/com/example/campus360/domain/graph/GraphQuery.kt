@@ -13,11 +13,12 @@ object GraphQuery {
         fromLocationName: String,
         toLocationName: String
     ): List<Edge>? {
-        val fromNodes = getNodeFromLocationName(fromLocationName)
-        val toNodes = getNodeFromLocationName(toLocationName)
+        val fromNode = getNodeFromLocationName(fromLocationName)
+        val toNode = getNodeFromLocationName(toLocationName)
         val edges = Graph.getEdges()
 
         // Navigation logic
+
 
         return null // Navigation failed
     }
