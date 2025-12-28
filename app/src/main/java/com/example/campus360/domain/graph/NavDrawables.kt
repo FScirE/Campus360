@@ -21,7 +21,7 @@ enum class NavDrawables(val id: Int) {
     J_FLOOR_1_TO_J_FLOOR_2(R.drawable.j_floor_1_to_j_floor_2),
 
     J_FLOOR_2(R.drawable.j_floor_2),
-    J_FLOOR_2_TO_H_FLOOR_2(R.drawable.j_floor_2_to_h_floor_2),
+    J_FLOOR_2_TO_H_FLOOR_2(R.drawable.j_floor_2_to_h_floor_3),
     J_FLOOR_2_TO_J_FLOOR_1(R.drawable.j_floor_2_to_j_floor_1),
     J_FLOOR_2_VER2(R.drawable.j_floor_2_ver2),
 
