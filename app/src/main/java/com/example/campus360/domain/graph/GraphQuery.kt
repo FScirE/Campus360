@@ -19,6 +19,11 @@ object GraphQuery {
 
         // Navigation logic
 
+        /*return listOf(
+            edges[0],
+            edges[3],
+            edges[6]
+        )*/
 
         return null // Navigation failed
     }

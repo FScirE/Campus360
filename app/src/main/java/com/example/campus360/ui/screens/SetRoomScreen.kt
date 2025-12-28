@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.QrCodeScanner
@@ -59,7 +60,7 @@ fun SetRoomScreen(
 
     Column {
         SelectedDestination(goalLocation)
-        EnterRoom(setStartCallback)
+        EnterRoom(setStartCallback, goalLocation)
     }
 }
 
@@ -70,9 +71,9 @@ fun SelectedDestination(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .fillMaxHeight(0.14f)
+            .wrapContentHeight()
             .background(MaterialTheme.colorScheme.primary)
-            .padding(start = 24.dp)
+            .padding(start = 24.dp, bottom = 24.dp)
     ) {
         Text(
             text = "Selected Destination: ",
@@ -89,7 +90,10 @@ fun SelectedDestination(
 }
 
 @Composable
-fun EnterRoom( setStartCallback: (String) -> Unit) {
+fun EnterRoom(
+    setStartCallback: (String) -> Unit,
+    goalLocation: Location
+) {
     var searchQuery by remember { mutableStateOf(TextFieldValue("")) }
 
     var typeFilter: LocationType? by remember { mutableStateOf(null) }
@@ -140,7 +144,10 @@ fun EnterRoom( setStartCallback: (String) -> Unit) {
                 )
             },
             onSearch = {
-                if (searchSuggestions.any { it.equals(searchQuery.text, ignoreCase = true) })
+                if (
+                    searchSuggestions.any { it.equals(searchQuery.text, ignoreCase = true) } &&
+                    !searchQuery.text.equals(goalLocation.name, ignoreCase = true)
+                )
                     setStartCallback(searchQuery.text)
             },
             onFiltersOpen = {
@@ -259,7 +266,7 @@ fun EnterRoom( setStartCallback: (String) -> Unit) {
                 println("Scanned Room QR: $roomName")
 
                 val target = locations.find { it.name.equals(roomName, ignoreCase = true) }
-                if (target != null)
+                if (target != null && target.name != goalLocation.name)
                     setStartCallback(target.name)
 
                 qrScannerOpen = false
