@@ -28,6 +28,10 @@
     },
     {
       "name": "JC",
+      "locations": []
+    },
+    {
+      "name": "JD",
       "locations": [
         "Ericsson Space Lab"
       ]
@@ -42,21 +46,33 @@
     {
       "name": "HB",
       "locations": [
-        "Student Cafeteria",
         "H313"
       ]
     },
     {
       "name": "HC",
       "locations": [
+        "Student Cafeteria"
+      ]
+    },
+    {
+      "name": "HD",
+      "locations": []
+    },
+    {
+      "name": "HE",
+      "locations": [
         "H320",
         "H321",
         "H322"
       ]
     },
-
     {
       "name": "GA",
+      "locations": []
+    },
+    {
+      "name": "GB",
       "locations": [
         "G220",
         "G226",
@@ -66,7 +82,11 @@
       ]
     },
     {
-      "name": "GB",
+      "name": "GC",
+      "locations": []
+    },
+    {
+      "name": "GD",
       "locations": [
         "G312",
         "G313",
@@ -77,12 +97,36 @@
   ],
   "edges": [
     { "from": "O", "to": "JA", "weight": 1, "image": "J_FLOOR_1_ENTRANCE" },
-    { "from": "O", "to": "HA", "weight": 1, "image": "H_FLOOR_1_ENTRANCE" },
-    { "from": "O", "to": "GA", "weight": 1, "image": "G_FLOOR_2_ENTRANCE_BACK" },
+    { "from": "O", "to": "HA", "weight": 1, "image": "H_FLOOR_2_ENTRANCE" },
+    { "from": "O", "to": "GA", "weight": 1, "image": "G_FLOOR_2_ENTRANCE_FRONT" },
 
     { "from": "JA", "to": "JB", "weight": 2, "image": "J_FLOOR_1" },
     { "from": "JB", "to": "JA", "weight": 2, "image": "J_FLOOR_1" },
     { "from": "JA", "to": "JC", "weight": 3, "image": "J_FLOOR_1_TO_J_FLOOR_2" },
-    { "from": "JC", "to": "JA", "weight": 2, "image": "J_FLOOR_2_TO_J_FLOOR_1" }
+    { "from": "JC", "to": "JA", "weight": 2, "image": "J_FLOOR_2_TO_J_FLOOR_1" },
+    { "from": "JC", "to": "JD", "weight": 2, "image": "J_FLOOR_2_VER2" },
+    { "from": "JD", "to": "JC", "weight": 2, "image": "J_FLOOR_2" },
+    { "from": "JC", "to": "HB", "weight": 2, "image": "J_FLOOR_2_TO_H_FLOOR_3" },
+
+    { "from": "HB", "to": "JC", "weight": 2, "image": "H_FLOOR_3_TO_J_FLOOR_2" },
+    { "from": "HB", "to": "HC", "weight": 2, "image": "STUDENT_CAFETERIA" },
+    { "from": "HC", "to": "HB", "weight": 2, "image": "STUDENT_CAFETERIA" },
+    { "from": "HA", "to": "HC", "weight": 2, "image": "H_FLOOR_2_TO_H_FLOOR_3" },
+    { "from": "HC", "to": "HA", "weight": 2, "image": "H_FLOOR_3_TO_H_FLOOR_2" },
+    { "from": "HB", "to": "HD", "weight": 2, "image": "LIBRARY" },
+    { "from": "HD", "to": "HB", "weight": 2, "image": "LIBRARY" },
+    { "from": "HC", "to": "HD", "weight": 2, "image": "H_FLOOR_3" },
+    { "from": "HD", "to": "HC", "weight": 2, "image": "H_FLOOR_3" },
+    { "from": "HD", "to": "HE", "weight": 2, "image": "H_FLOOR_3_VER2" },
+    { "from": "HE", "to": "HD", "weight": 2, "image": "H_FLOOR_3_VER2" },
+    { "from": "HD", "to": "GB", "weight": 2, "image": "H_FLOOR_3_TO_G_FLOOR_2" },
+
+    { "from": "GB", "to": "HD", "weight": 2, "image": "G_FLOOR_2_TO_H_FLOOR_3" },
+    { "from": "GB", "to": "GA", "weight": 2, "image": "G_FLOOR_2" },
+    { "from": "GA", "to": "GB", "weight": 2, "image": "G_FLOOR_2_VER2" },
+    { "from": "GA", "to": "GC", "weight": 2, "image": "G_FLOOR_2_TO_G_FLOOR_3" },
+    { "from": "GC", "to": "GA", "weight": 2, "image": "G_FLOOR_2_TO_G_FLOOR_3" },
+    { "from": "GC", "to": "GD", "weight": 2, "image": "G_FLOOR_3" },
+    { "from": "GD", "to": "GC", "weight": 2, "image": "G_FLOOR_3" }
   ]
 }

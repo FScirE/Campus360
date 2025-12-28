@@ -104,7 +104,7 @@ fun VisualNavigationCard() {
                     .fillMaxWidth()
             ) {
                 Image(
-                    painter = painterResource(id = R.drawable.software_department_entrance),
+                    painter = painterResource(id = R.drawable.j_floor_2_ver2),
                     contentDescription = null,
                     contentScale = ContentScale.Crop, // or Fit if you want no cropping
                     modifier = Modifier
