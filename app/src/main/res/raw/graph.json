@@ -4,7 +4,8 @@
       "name": "O",
       "locations": [
         "Outside"
-      ]
+      ],
+      "floor": 0
     },
 
     {
@@ -13,7 +14,8 @@
         "Cafeteria",
         "J1270",
         "J1280"
-      ]
+      ],
+      "floor": 1
     },
     {
       "name": "JB",
@@ -24,40 +26,47 @@
         "J1630",
         "J1640",
         "J1650"
-      ]
+      ],
+      "floor": 1
     },
     {
       "name": "JC",
-      "locations": []
+      "locations": [],
+      "floor": 2
     },
     {
       "name": "JD",
       "locations": [
         "Ericsson Space Lab"
-      ]
+      ],
+      "floor": 2
     },
 
     {
       "name": "HA",
       "locations": [
         "Library"
-      ]
+      ],
+      "floor": 2
     },
     {
       "name": "HB",
       "locations": [
         "H313"
-      ]
+      ],
+      "floor": 3
     },
     {
       "name": "HC",
       "locations": [
         "Student Cafeteria"
-      ]
+      ],
+      "floor": 3
     },
     {
       "name": "HD",
-      "locations": []
+      "locations": [],
+      "floor": 3
     },
     {
       "name": "HE",
@@ -65,11 +74,13 @@
         "H320",
         "H321",
         "H322"
-      ]
+      ],
+      "floor": 3
     },
     {
       "name": "GA",
-      "locations": []
+      "locations": [],
+      "floor": 2
     },
     {
       "name": "GB",
@@ -79,11 +90,13 @@
         "G227",
         "G228",
         "G229"
-      ]
+      ],
+      "floor": 2
     },
     {
       "name": "GC",
-      "locations": []
+      "locations": [],
+      "floor": 3
     },
     {
       "name": "GD",
@@ -92,41 +105,42 @@
         "G313",
         "G321",
         "G323"
-      ]
+      ],
+      "floor": 3
     }
   ],
   "edges": [
-    { "from": "O", "to": "JA", "weight": 1, "image": "J_FLOOR_1_ENTRANCE" },
-    { "from": "O", "to": "HA", "weight": 1, "image": "H_FLOOR_2_ENTRANCE" },
-    { "from": "O", "to": "GA", "weight": 1, "image": "G_FLOOR_2_ENTRANCE_FRONT" },
+    { "from": "O", "to": "JA", "weight": 1, "image": "J_FLOOR_1_ENTRANCE", "description": "Enter the J house from this door" },
+    { "from": "O", "to": "HA", "weight": 1, "image": "H_FLOOR_2_ENTRANCE", "description": "Enter the H house from this door" },
+    { "from": "O", "to": "GA", "weight": 1, "image": "G_FLOOR_2_ENTRANCE_FRONT", "description": "Enter the G house from this door" },
 
-    { "from": "JA", "to": "JB", "weight": 2, "image": "J_FLOOR_1" },
-    { "from": "JB", "to": "JA", "weight": 2, "image": "J_FLOOR_1" },
-    { "from": "JA", "to": "JC", "weight": 2, "image": "J_FLOOR_1_TO_J_FLOOR_2" },
-    { "from": "JC", "to": "JA", "weight": 2, "image": "J_FLOOR_2_TO_J_FLOOR_1" },
-    { "from": "JC", "to": "JD", "weight": 3, "image": "J_FLOOR_2_VER2" },
-    { "from": "JD", "to": "JC", "weight": 3, "image": "J_FLOOR_2" },
-    { "from": "JC", "to": "HB", "weight": 2, "image": "J_FLOOR_2_TO_H_FLOOR_3" },
+    { "from": "JA", "to": "JB", "weight": 2, "image": "J_FLOOR_1", "description": "Continue this way after the large cafeteria" },
+    { "from": "JB", "to": "JA", "weight": 2, "image": "J_FLOOR_1", "description": "Walk the other way towards the large cafeteria" },
+    { "from": "JA", "to": "JC", "weight": 2, "image": "J_FLOOR_1_TO_J_FLOOR_2", "description": "Use the stairs to get to the second floor" },
+    { "from": "JC", "to": "JA", "weight": 2, "image": "J_FLOOR_2_TO_J_FLOOR_1", "description": "Use the stairs to get to the first floor" },
+    { "from": "JC", "to": "JD", "weight": 3, "image": "J_FLOOR_2_VER2", "description": "Walk past this lounge and enter the software department" },
+    { "from": "JD", "to": "JC", "weight": 3, "image": "J_FLOOR_2", "description": "Leave the software department and walk past this lounge" },
+    { "from": "JC", "to": "HB", "weight": 2, "image": "J_FLOOR_2_TO_H_FLOOR_3", "description": "Cross the bridge to get to the H house" },
 
-    { "from": "HB", "to": "JC", "weight": 2, "image": "H_FLOOR_3_TO_J_FLOOR_2" },
-    { "from": "HB", "to": "HC", "weight": 1, "image": "STUDENT_CAFETERIA" },
-    { "from": "HC", "to": "HB", "weight": 1, "image": "STUDENT_CAFETERIA" },
-    { "from": "HA", "to": "HC", "weight": 2, "image": "H_FLOOR_2_TO_H_FLOOR_3" },
-    { "from": "HC", "to": "HA", "weight": 2, "image": "H_FLOOR_3_TO_H_FLOOR_2" },
-    { "from": "HB", "to": "HD", "weight": 3, "image": "LIBRARY" },
-    { "from": "HD", "to": "HB", "weight": 3, "image": "LIBRARY" },
-    { "from": "HC", "to": "HD", "weight": 2, "image": "H_FLOOR_3" },
-    { "from": "HD", "to": "HC", "weight": 2, "image": "H_FLOOR_3" },
-    { "from": "HD", "to": "HE", "weight": 2, "image": "H_FLOOR_3_VER2" },
-    { "from": "HE", "to": "HD", "weight": 2, "image": "H_FLOOR_3_VER2" },
-    { "from": "HD", "to": "GB", "weight": 2, "image": "H_FLOOR_3_TO_G_FLOOR_2" },
+    { "from": "HB", "to": "JC", "weight": 2, "image": "H_FLOOR_3_TO_J_FLOOR_2", "description": "Cross the bridge to get to the J house" },
+    { "from": "HB", "to": "HC", "weight": 1, "image": "STUDENT_CAFETERIA", "description": "Follow the corridor next to the student cafeteria" },
+    { "from": "HC", "to": "HB", "weight": 1, "image": "STUDENT_CAFETERIA", "description": "Follow the corridor next to the student cafeteria" },
+    { "from": "HA", "to": "HC", "weight": 2, "image": "H_FLOOR_2_TO_H_FLOOR_3", "description": "Use the stairs to get to the third floor" },
+    { "from": "HC", "to": "HA", "weight": 2, "image": "H_FLOOR_3_TO_H_FLOOR_2", "description": "Use the stairs to get to the second floor" },
+    { "from": "HB", "to": "HD", "weight": 3, "image": "LIBRARY", "description": "Take a shortcut through the library" },
+    { "from": "HD", "to": "HB", "weight": 3, "image": "LIBRARY", "description": "Take a shortcut through the library" },
+    { "from": "HC", "to": "HD", "weight": 2, "image": "H_FLOOR_3", "description": "Continue until this lounge" },
+    { "from": "HD", "to": "HC", "weight": 2, "image": "H_FLOOR_3", "description": "Walk from this lounge to the student cafeteria" },
+    { "from": "HD", "to": "HE", "weight": 2, "image": "H_FLOOR_3_VER2", "description": "Follow the corridor" },
+    { "from": "HE", "to": "HD", "weight": 2, "image": "H_FLOOR_3_VER2", "description": "Leave the corridor and go back to the lounge" },
+    { "from": "HD", "to": "GB", "weight": 2, "image": "H_FLOOR_3_TO_G_FLOOR_2", "description": "Cross the bridge to get to the G house" },
 
-    { "from": "GB", "to": "HD", "weight": 2, "image": "G_FLOOR_2_TO_H_FLOOR_3" },
-    { "from": "GB", "to": "GA", "weight": 2, "image": "G_FLOOR_2" },
-    { "from": "GA", "to": "GB", "weight": 2, "image": "G_FLOOR_2_VER2" },
-    { "from": "GA", "to": "GC", "weight": 2, "image": "G_FLOOR_2_TO_G_FLOOR_3" },
-    { "from": "GC", "to": "GA", "weight": 2, "image": "G_FLOOR_2_TO_G_FLOOR_3" },
-    { "from": "GC", "to": "GD", "weight": 2, "image": "G_FLOOR_3" },
-    { "from": "GD", "to": "GC", "weight": 2, "image": "G_FLOOR_3" }
+    { "from": "GB", "to": "HD", "weight": 2, "image": "G_FLOOR_2_TO_H_FLOOR_3", "description": "Cross the bridge to get to the H house" },
+    { "from": "GB", "to": "GA", "weight": 2, "image": "G_FLOOR_2", "description": "Continue until you reach the end of the corridor" },
+    { "from": "GA", "to": "GB", "weight": 2, "image": "G_FLOOR_2_VER2", "description": "Follow the corridor" },
+    { "from": "GA", "to": "GC", "weight": 2, "image": "G_FLOOR_2_TO_G_FLOOR_3", "description": "Use the stairs to get to the third floor" },
+    { "from": "GC", "to": "GA", "weight": 2, "image": "G_FLOOR_2_TO_G_FLOOR_3", "description": "Use the stairs to get to the second floor" },
+    { "from": "GC", "to": "GD", "weight": 2, "image": "G_FLOOR_3", "description": "Enter the corridor on the third floor" },
+    { "from": "GD", "to": "GC", "weight": 2, "image": "G_FLOOR_3", "description": "Leave the corridor and look for this sign" }
   ]
 }

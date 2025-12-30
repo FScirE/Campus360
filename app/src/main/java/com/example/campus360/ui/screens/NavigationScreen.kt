@@ -235,9 +235,11 @@ fun VisualNavigationCard(
     currentStep: Edge
 ) {
     val painter = painterResource(id = currentStep.drawable.id)
-    val description = "Location name"
-    val house = if (currentStep.fromNode.name == "O") "Outside" else "House ${currentStep.fromNode.name[0]}"
-    val floor = if (currentStep.fromNode.name == "O") null else ", floor ${0}"
+    val description = currentStep.description
+    val houseFrom = if (currentStep.fromNode.name == "O") "Outside" else "House ${currentStep.fromNode.name[0]}"
+    val floorFrom = if (currentStep.fromNode.name == "O") null else ", floor ${currentStep.fromNode.floor}"
+    val houseTo = "House ${currentStep.toNode.name[0]}"
+    val floorTo = ", floor ${currentStep.toNode.floor}"
 
     Card(
         colors = CardDefaults.cardColors(
@@ -290,7 +292,7 @@ fun VisualNavigationCard(
                     )
 
                     Text(
-                        text = house + (floor ?: ""),
+                        text = "From " + houseFrom + (floorFrom ?: "") + " to " + houseTo + floorTo,
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurface
                     )

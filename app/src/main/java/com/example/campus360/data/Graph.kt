@@ -31,9 +31,12 @@ object Graph {
                 locationList.add(j, locationsJsonArray.getString(j))
             }
 
+            val floor = nodeObject.getInt("floor")
+
             nodes.add(i, Node(
                 nodeName,
-                locationList.toList()
+                locationList.toList(),
+                floor
             ))
         }
 
@@ -45,12 +48,14 @@ object Graph {
             val toNode = nodes.first { it.name == edgeObject.getString("to") }
             val edgeWeight = edgeObject.getInt("weight")
             val edgeDrawable = NavDrawables.valueOf(edgeObject.getString("image"))
+            val description = edgeObject.getString("description")
 
             edges.add(i, Edge(
                 fromNode,
                 toNode,
                 edgeWeight,
-                edgeDrawable
+                edgeDrawable,
+                description
             ))
         }
     }
