@@ -1,5 +1,14 @@
 package com.example.campus360.ui.screens
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
@@ -46,9 +55,11 @@ import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.navigation.NavDirections
 import com.example.campus360.R
 import com.example.campus360.domain.graph.Edge
 import com.example.campus360.domain.graph.GraphQuery
+import kotlin.math.sign
 
 @Composable
 fun NavigationScreen(
@@ -168,8 +179,6 @@ fun VisualNavigation(
         modifier = Modifier
             .fillMaxSize()
             .padding(
-                start = 24.dp,
-                end = 24.dp,
                 top = 24.dp,
                 bottom = 18.dp
             )
@@ -189,19 +198,34 @@ fun VisualNavigation(
         verticalArrangement = Arrangement.SpaceBetween,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f),
-        ) {
-            VisualNavigationCard(currentStep)
+        AnimatedContent(
+            targetState = currentStep,
+            transitionSpec = {
+                ContentTransform (
+                    targetContentEnter = slideInHorizontally { if (drag > 0) -it else it } + fadeIn(),
+                    initialContentExit = slideOutHorizontally { if (drag > 0) it else -it } + fadeOut()
+                )
+            },
+            modifier = Modifier.weight(1f)
+        ) { step ->
+            Row(
+                modifier = Modifier.padding(horizontal = 24.dp)
+            ) {
+                VisualNavigationCard(step)
+            }
         }
 
         Spacer(modifier = Modifier.height(18.dp))
 
         ArrowButtonNavigators(
-            onForwardStep = onForwardStep,
-            onBackwardStep =  onBackwardStep
+            onForwardStep = {
+                drag = -1f
+                onForwardStep()
+            },
+            onBackwardStep = {
+                drag = 1f
+                onBackwardStep()
+            }
         )
     }
 }
@@ -313,7 +337,9 @@ fun ArrowButtonNavigators(
         modifier = Modifier.fillMaxWidth()
     ) {
         IconButton(
-            onClick = onBackwardStep,
+            onClick = {
+                onBackwardStep()
+            },
             colors = IconButtonDefaults.iconButtonColors(
                 containerColor = MaterialTheme.colorScheme.secondary
             )
