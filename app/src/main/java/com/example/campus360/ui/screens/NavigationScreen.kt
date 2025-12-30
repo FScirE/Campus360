@@ -1,8 +1,10 @@
 package com.example.campus360.ui.screens
 
+import android.graphics.drawable.Icon
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkOut
@@ -31,14 +33,17 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.text.InlineTextContent
+import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.ArrowRight
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Error
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -55,6 +60,10 @@ import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.unit.em
 import androidx.navigation.NavDirections
 import com.example.campus360.R
 import com.example.campus360.domain.graph.Edge
@@ -69,7 +78,7 @@ fun NavigationScreen(
     val steps = GraphQuery.navigate(
         fromLocationName = start,
         toLocationName = destination
-    )
+    )?.plus(null) // Add null for last step
     var counter by remember { mutableIntStateOf(0) }
 
     if (steps == null) {
@@ -169,7 +178,7 @@ fun CurrentStep(goalName: String, startName: String, amtSteps: Int, currentStep:
 
 @Composable
 fun VisualNavigation(
-    currentStep: Edge,
+    currentStep: Edge?,
     onForwardStep: () -> Unit,
     onBackwardStep: () -> Unit
 ) {
@@ -211,7 +220,10 @@ fun VisualNavigation(
             Row(
                 modifier = Modifier.padding(horizontal = 24.dp)
             ) {
-                VisualNavigationCard(step)
+                if (step == null)
+                    FinishedNavigationCard()
+                else
+                    VisualNavigationCard(step)
             }
         }
 
@@ -256,73 +268,124 @@ fun VisualNavigationCard(
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.SpaceBetween,
-            modifier = Modifier.fillMaxHeight()
+            modifier = Modifier.fillMaxSize()
         ) {
-            Column(
+            Image(
+                painter = painter,
+                contentDescription = null,
+                contentScale = ContentScale.Crop, // or Fit if you want no cropping
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .fillMaxHeight(0.7f)
+            )
+
+            HorizontalDivider(
+                thickness = 1.dp,
+                color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.fillMaxWidth()
+            )
+
+            Column(
+                verticalArrangement = Arrangement.SpaceBetween,
+                modifier = Modifier
+                    .padding(12.dp)
+                    .fillMaxWidth()
+                    .weight(1f)
             ) {
-                Image(
-                    painter = painter,
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop, // or Fit if you want no cropping
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .fillMaxHeight(0.7f)
+                Text(
+                    text = description,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
 
-                HorizontalDivider(
-                    thickness = 1.dp,
-                    color = MaterialTheme.colorScheme.primary,
+                Row(
+                    verticalAlignment = Alignment.Bottom,
+                    horizontalArrangement = Arrangement.Center,
                     modifier = Modifier.fillMaxWidth()
-                )
-
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(2.dp),
-                    modifier = Modifier.padding(
-                        start = 12.dp,
-                        end = 12.dp,
-                        top = 10.dp
-                    )
                 ) {
                     Text(
-                        text = description,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-
-                    Text(
-                        text = "From " + houseFrom + (floorFrom ?: "") + " to " + houseTo + floorTo,
-                        style = MaterialTheme.typography.labelMedium,
+                        buildAnnotatedString {
+                            append(houseFrom + (floorFrom ?: ""))
+                            append(" ")
+                            appendInlineContent("arrow")
+                            append(" ")
+                            append(houseTo + floorTo)
+                        },
+                        inlineContent = mapOf(
+                            "arrow" to InlineTextContent(
+                                Placeholder(
+                                    1.em,
+                                    1.em,
+                                    PlaceholderVerticalAlign.Center
+                                )
+                            ) {
+                                Icon(
+                                    Icons.AutoMirrored.Default.ArrowForward,
+                                    contentDescription = "to",
+                                    tint = MaterialTheme.colorScheme.onSurface
+                                )
+                            }
+                        ),
+                        style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                 }
             }
+        }
+    }
+}
 
-            /*Text(
-                text = "Continue until...",
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurface
-            )*/
-
-            Row(
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically,
+@Composable
+fun FinishedNavigationCard() {
+    Card(
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface,
+        ),
+        shape = RoundedCornerShape(8.dp),
+        modifier = Modifier
+            .fillMaxSize()
+            .border(
+                1.dp,
+                color = MaterialTheme.colorScheme.primary,
+                shape = RoundedCornerShape(8.dp)
+            )
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.fillMaxHeight()
+        ) {
+            Box(
+                contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .wrapContentHeight()
-                    .padding(bottom = 12.dp)
+                    .fillMaxHeight(0.7f)
+                    .background(MaterialTheme.colorScheme.secondary)
+            ) {
+                Icon(
+                    Icons.Default.CheckCircle,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSecondary,
+                    modifier = Modifier.size(48.dp)
+                )
+            }
+
+            HorizontalDivider(
+                thickness = 1.dp,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .padding(16.dp)
             ) {
                 Text(
-                    text = "Swipe left for the next step",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-
-                Icon(
-                    imageVector = Icons.AutoMirrored.Default.ArrowRight,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurface
+                    "You have reached your destination!",
+                    color = MaterialTheme.colorScheme.onSurface,
+                    style = MaterialTheme.typography.titleMedium
                 )
             }
         }
