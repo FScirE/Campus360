@@ -18,15 +18,16 @@ object GraphQuery {
         val edges = Graph.getEdges()
         val nodes = Graph.getNodes()
 
-        // Navigation logic
+        // Navigation logic - Dijkstra's
         var currentNode = fromNode ?: return null
         val visitedNodes = mutableListOf<Node>()
         val unvisitedNodes = nodes.toMutableList()
         val dist = mutableMapOf<Node, Int>()
+        val previousEdges = mutableMapOf<Node, Edge?>()
+
+        nodes.forEach { previousEdges[it] = null }
         nodes.forEach { dist[it] = 9999 }
         dist[currentNode] = 0
-        val previousEdges = mutableMapOf<Node, Edge?>()
-        nodes.forEach { previousEdges[it] = null }
 
         while (unvisitedNodes.isNotEmpty()) {
             // Set current to shortest dist that is not yet visited (will be unchanged first iteration)
@@ -72,6 +73,7 @@ object GraphQuery {
             unvisitedNodes.remove(currentNode)
         }
 
+        // Backtrack to get final path
         val path = mutableListOf<Edge>()
         var backtrackNode = toNode
 

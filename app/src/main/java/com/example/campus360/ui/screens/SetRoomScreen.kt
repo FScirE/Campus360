@@ -108,7 +108,10 @@ fun EnterRoom(
         houseFilter = houseFilter,
         floorFilter = floorFilter,
     )
-    val searchSuggestions = listOf("Outside") + filtered.map { it.name }
+    val searchSuggestions = (
+        if ("Outside".contains(searchQuery.text, ignoreCase = true)) listOf("Outside")
+        else emptyList()
+    ) + filtered.map { it.name }
 
     val context = LocalContext.current
     var qrScannerOpen by remember { mutableStateOf(false) }

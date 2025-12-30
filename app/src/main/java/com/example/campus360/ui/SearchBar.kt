@@ -64,6 +64,8 @@ fun SearchBar(
 ) {
     var isFocused by remember { mutableStateOf(false) }
 
+    val isError = searchSuggestions != null && searchSuggestions.isEmpty()
+
     ExposedDropdownMenuBox(
         expanded = isFocused,
         onExpandedChange = {},
@@ -127,13 +129,16 @@ fun SearchBar(
             ),
             shape = RoundedCornerShape(8.dp),
             singleLine = true,
-            isError = searchSuggestions != null && searchSuggestions.isEmpty(),
+            isError = isError,
             modifier = Modifier
                 .menuAnchor(MenuAnchorType.PrimaryEditable)
                 .onFocusChanged { isFocused = it.isFocused }
                 .fillMaxWidth()
                 .padding(bottom = 2.dp)
-                .border(border, RoundedCornerShape(8.dp)),
+                .border(
+                    if (isError) BorderStroke(0.dp, Color.Transparent)
+                    else border,
+                    RoundedCornerShape(8.dp)),
             keyboardOptions = KeyboardOptions.Default.copy(imeAction = ImeAction.Search),
             keyboardActions = KeyboardActions(onSearch = { onSearch() })
         )

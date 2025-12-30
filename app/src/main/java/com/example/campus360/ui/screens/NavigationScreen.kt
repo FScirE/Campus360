@@ -16,15 +16,16 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
@@ -35,9 +36,14 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.input.pointer.PointerType
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import com.example.campus360.R
@@ -99,6 +105,7 @@ fun NavigationScreen(
                 )
 
                 VisualNavigation(
+                    currentStep,
                     onForwardStep = { if (counter < steps.count() - 1) counter += 1 },
                     onBackwardStep = { if (counter > 0) counter -= 1 }
                 )
@@ -151,13 +158,34 @@ fun CurrentStep(goalName: String, startName: String, amtSteps: Int, currentStep:
 
 @Composable
 fun VisualNavigation(
+    currentStep: Edge,
     onForwardStep: () -> Unit,
     onBackwardStep: () -> Unit
 ) {
+    var drag by remember { mutableFloatStateOf(0f) }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(24.dp),
+            .padding(
+                start = 24.dp,
+                end = 24.dp,
+                top = 24.dp,
+                bottom = 18.dp
+            )
+            .pointerInput(Unit) {
+                detectHorizontalDragGestures(
+                    onDragEnd = {
+                        if (drag > 0)
+                            onBackwardStep()
+                        else
+                            onForwardStep()
+                    },
+                    onHorizontalDrag = { inputChange, dragAmount ->
+                        drag = dragAmount
+                    }
+                )
+            },
         verticalArrangement = Arrangement.SpaceBetween,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -166,10 +194,10 @@ fun VisualNavigation(
                 .fillMaxWidth()
                 .weight(1f),
         ) {
-            VisualNavigationCard()
+            VisualNavigationCard(currentStep)
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(18.dp))
 
         ArrowButtonNavigators(
             onForwardStep = onForwardStep,
@@ -179,7 +207,14 @@ fun VisualNavigation(
 }
 
 @Composable
-fun VisualNavigationCard() {
+fun VisualNavigationCard(
+    currentStep: Edge
+) {
+    val painter = painterResource(id = currentStep.drawable.id)
+    val description = "Location name"
+    val house = if (currentStep.fromNode.name == "O") "Outside" else "House ${currentStep.fromNode.name[0]}"
+    val floor = if (currentStep.fromNode.name == "O") null else ", floor ${0}"
+
     Card(
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface,
@@ -194,53 +229,74 @@ fun VisualNavigationCard() {
             )
     ) {
         Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceBetween,
-            modifier = Modifier
-                .fillMaxHeight()
+            modifier = Modifier.fillMaxHeight()
         ) {
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
+                modifier = Modifier.fillMaxWidth()
             ) {
                 Image(
-                    painter = painterResource(id = R.drawable.j_floor_2_ver2),
+                    painter = painter,
                     contentDescription = null,
                     contentScale = ContentScale.Crop, // or Fit if you want no cropping
                     modifier = Modifier
                         .fillMaxWidth()
                         .fillMaxHeight(0.7f)
                 )
+
                 HorizontalDivider(
                     thickness = 1.dp,
                     color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier
-                        .fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth()
                 )
-                Text(
-                    text = "Entrance software department, house J, floor 2",
-                    fontSize = 10.sp,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier
-                        .padding(start = 12.dp)
-                )
-                Text(
-                    text = "Continue forward until...",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier
-                        .padding(start = 12.dp)
-                )
+
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                    modifier = Modifier.padding(
+                        start = 12.dp,
+                        end = 12.dp,
+                        top = 10.dp
+                    )
+                ) {
+                    Text(
+                        text = description,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+
+                    Text(
+                        text = house + (floor ?: ""),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
             }
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
+
+            /*Text(
+                text = "Continue until...",
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurface
+            )*/
+
+            Row(
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
                     .fillMaxWidth()
+                    .wrapContentHeight()
                     .padding(bottom = 12.dp)
             ) {
                 Text(
-                    text = "Swipe left for the next step ➝",
-                    fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    text = "Swipe left for the next step",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+
+                Icon(
+                    imageVector = Icons.AutoMirrored.Default.ArrowRight,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurface
                 )
             }
         }
