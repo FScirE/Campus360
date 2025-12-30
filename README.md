@@ -37,7 +37,7 @@ Use
 
 [X] US2
 
-[ ] US3
+[X] US3
 
 [X] US4
 
