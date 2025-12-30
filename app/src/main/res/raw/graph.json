@@ -47,26 +47,26 @@
       "locations": [
         "Library"
       ],
-      "floor": 2
+      "floor": 1
     },
     {
       "name": "HB",
       "locations": [
         "H313"
       ],
-      "floor": 3
+      "floor": 2
     },
     {
       "name": "HC",
       "locations": [
         "Student Cafeteria"
       ],
-      "floor": 3
+      "floor": 2
     },
     {
       "name": "HD",
       "locations": [],
-      "floor": 3
+      "floor": 2
     },
     {
       "name": "HE",
@@ -75,7 +75,7 @@
         "H321",
         "H322"
       ],
-      "floor": 3
+      "floor": 2
     },
     {
       "name": "GA",
@@ -125,8 +125,8 @@
     { "from": "HB", "to": "JC", "weight": 2, "image": "H_FLOOR_3_TO_J_FLOOR_2", "description": "Cross the bridge to get to the J house" },
     { "from": "HB", "to": "HC", "weight": 1, "image": "STUDENT_CAFETERIA", "description": "Follow the corridor next to the student cafeteria" },
     { "from": "HC", "to": "HB", "weight": 1, "image": "STUDENT_CAFETERIA", "description": "Follow the corridor next to the student cafeteria" },
-    { "from": "HA", "to": "HC", "weight": 2, "image": "H_FLOOR_2_TO_H_FLOOR_3", "description": "Use the stairs to get to the third floor" },
-    { "from": "HC", "to": "HA", "weight": 2, "image": "H_FLOOR_3_TO_H_FLOOR_2", "description": "Use the stairs to get to the second floor" },
+    { "from": "HA", "to": "HC", "weight": 2, "image": "H_FLOOR_2_TO_H_FLOOR_3", "description": "Use the stairs to get to the second floor" },
+    { "from": "HC", "to": "HA", "weight": 2, "image": "H_FLOOR_3_TO_H_FLOOR_2", "description": "Use the stairs to get to the first floor" },
     { "from": "HB", "to": "HD", "weight": 3, "image": "LIBRARY", "description": "Take a shortcut through the library" },
     { "from": "HD", "to": "HB", "weight": 3, "image": "LIBRARY", "description": "Take a shortcut through the library" },
     { "from": "HC", "to": "HD", "weight": 2, "image": "H_FLOOR_3", "description": "Continue until this lounge" },
