@@ -62,13 +62,13 @@ fun HeaderSection(
     var houseFilter: Char? by remember { mutableStateOf(null) }
     var floorFilter: Int? by remember { mutableStateOf(null) }
 
-    val locations = LocationsDataQuery.getAllLocations()
-    val searchSuggestions = LocationsDataQuery.getFilteredLocations(
+    val filteredLocations = LocationsDataQuery.getFilteredLocations(
         nameFilter = searchField.text,
         typeFilter = typeFilter,
         houseFilter = houseFilter,
         floorFilter = floorFilter,
-    ).map { it.name }
+    )
+    val searchSuggestions = filteredLocations.map { it.name }
 
     var filtersOpen by remember { mutableStateOf(false) }
 
@@ -121,10 +121,8 @@ fun HeaderSection(
                     )
                 },
                 onSearch = {
-                    val target = locations.find { it.name.equals(searchField.text, ignoreCase = true) }
-                    if (target != null && searchSuggestions.any {
-                        it.equals(searchField.text, ignoreCase = true)
-                    })
+                    val target = filteredLocations.find { it.name.equals(searchField.text, ignoreCase = true) }
+                    if (target != null)
                         navigateCallback(target)
                 },
                 onFiltersOpen = {

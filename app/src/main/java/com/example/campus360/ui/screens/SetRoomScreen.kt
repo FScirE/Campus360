@@ -54,7 +54,7 @@ import com.example.campus360.ui.SearchBar
 @Composable
 fun SetRoomScreen(
     locationString: String,
-    setStartCallback: (String) -> Unit = {}
+    setStartCallback: (Location) -> Unit = {}
 ) {
     val goalLocation = LocationsDataQuery.getLocation(locationString)
 
@@ -91,7 +91,7 @@ fun SelectedDestination(
 
 @Composable
 fun EnterRoom(
-    setStartCallback: (String) -> Unit,
+    setStartCallback: (Location) -> Unit,
     goalLocation: Location
 ) {
     var searchQuery by remember { mutableStateOf(TextFieldValue("")) }
@@ -100,18 +100,22 @@ fun EnterRoom(
     var houseFilter: Char? by remember { mutableStateOf(null) }
     var floorFilter: Int? by remember { mutableStateOf(null) }
     var filtersOpen by remember { mutableStateOf(false) }
-
-    val locations = LocationsDataQuery.getAllLocations()
-    val filtered = LocationsDataQuery.getFilteredLocations(
+    
+    val filteredLocations = (
+        if ("Outside".contains(searchQuery.text, ignoreCase = true)) listOf(Location(
+            "Outside",
+            LocationType.ROOM,
+            'A',
+            1
+        )) // Add dummy location for outside
+        else emptyList()
+    ) + LocationsDataQuery.getFilteredLocations(
         nameFilter = searchQuery.text,
         typeFilter = typeFilter,
         houseFilter = houseFilter,
         floorFilter = floorFilter,
     )
-    val searchSuggestions = (
-        if ("Outside".contains(searchQuery.text, ignoreCase = true)) listOf("Outside")
-        else emptyList()
-    ) + filtered.map { it.name }
+    val searchSuggestions = filteredLocations.map { it.name }
 
     val context = LocalContext.current
     var qrScannerOpen by remember { mutableStateOf(false) }
@@ -147,11 +151,9 @@ fun EnterRoom(
                 )
             },
             onSearch = {
-                if (
-                    searchSuggestions.any { it.equals(searchQuery.text, ignoreCase = true) } &&
-                    !searchQuery.text.equals(goalLocation.name, ignoreCase = true)
-                )
-                    setStartCallback(searchQuery.text)
+                val target = filteredLocations.find { it.name.equals(searchQuery.text, ignoreCase = true) }
+                if (target != null && goalLocation.name != target.name)
+                    setStartCallback(target)
             },
             onFiltersOpen = {
                 filtersOpen = true
@@ -170,8 +172,7 @@ fun EnterRoom(
 
         FiltersPopup(
             open = filtersOpen,
-            onConfirm = {
-                    type: LocationType?, house: Char?, floor: Int? ->
+            onConfirm = { type: LocationType?, house: Char?, floor: Int? ->
                 typeFilter = type
                 houseFilter = house
                 floorFilter = floor
@@ -268,9 +269,9 @@ fun EnterRoom(
                 val roomName = QRUrlsDataQuery.getRoom(url)
                 println("Scanned Room QR: $roomName")
 
-                val target = locations.find { it.name.equals(roomName, ignoreCase = true) }
-                if (target != null && target.name != goalLocation.name)
-                    setStartCallback(target.name)
+                val target = filteredLocations.find { it.name.equals(roomName, ignoreCase = true) }
+                if (target != null && goalLocation.name != roomName)
+                    setStartCallback(target)
 
                 qrScannerOpen = false
             },
