@@ -152,6 +152,7 @@ fun TopBar(navController: NavController, currentRoute: String?) { // Topbar from
         },
         navigationIcon = {
             IconButton(
+                modifier = Modifier.testTag("topBack"),
                 onClick = {
                     navController.navigateUp()
                 }
