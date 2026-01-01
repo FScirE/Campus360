@@ -82,6 +82,8 @@ fun NavigationScreen(
     )?.plus(null) // Add null for last step
     var counter by remember { mutableIntStateOf(0) }
 
+    // ADD: Save to history using HistoryQuery
+
     if (steps == null) {
         // Error screen
 
