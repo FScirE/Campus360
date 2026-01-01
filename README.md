@@ -21,7 +21,7 @@ TODO: Add one or more screenshots of the app, when you finalized the UI.
 | US3   | As a user,              | I want visual navigation instructions for a location,              | so that I know in which direction I have to go.               | 1. After having searched for a valid room, users see an image of the closest point they must go to. After that, they can swipe to the right to get the next image. This process should be repeated until they reach the desired room.<br>2. If a user takes a wrong turn, they should be able to swipe backwards to rewind to the last image.                                                   |
 | US4   | As a user,              | I want to explore points of interest like the library or cafeteria | so that I can experience campus life.                         | 1. When users have selected a house in the map overview, the app should also show points of interest (not only normal rooms) and highlight these with a different color or icon to make it clear to the user that those are points of interest.<br>2. Users should also be able to search for points of interest when they want visual navigation, the same way they can search for a room.<br> |
 | US5   | As a user,              | I want to be able to scan the room QR code,                        | so that I know where on campus I am.                          | 1. When users have searched for a room they want to go to, the app determines where the user currently is by having the user enter the closest room number or scan the qr code outside the room.<br>2. When the user does this the app automatically fetches the room number.                                                                                                                   |
-| US6   | As a user,              | I want to see the schedule for a given room,                       | so that I can know if it’s booked or not.                     | 1. Users should have the option to scan the qr code even if they haven’t searched for a room. In that case, the app should automatically launch the web browser with the URL for timeedit and that room entered. That way, users can see the schedule for the room.                                                                                                                             |
+| US6   | As a user,              | I want to see the schedule for a given room,                       | so that I can know if it’s booked or not.                     | 1. (Edited, original: <i>Users should have the option to scan the qr code even if they haven’t searched for a room.</i>) Each room in any of the app's screens should have an extra button that a user can press. In that case, the app should automatically launch the web browser with the URL for timeedit and that room entered. That way, users can see the schedule for the room.         |
 | US7   | As a user,              | I want to see a history section of previously visited rooms,       | so that it would be easier to get there a second time.        | 1. Beside the map overview screen and the search/navigation screen, users should have access to one additional screen called history.<br>2. This screen should provide users with a list of all rooms they have previously visited.                                                                                                                                                             |
 | US8   | As a user,              | when I search for a room, I want to get a time estimate            | so that I can see how long it would take for me to get there. | 1. When users have searched for a room and determined their current location, the app should calculate how long it will take for the user to walk there, and display the result on the screen.                                                                                                                                                                                                  | 
 
@@ -43,11 +43,11 @@ Use
 
 [X] US5
 
-[ ] US6
+[X] US6
 
 [ ] US7
 
-[ ] US8
+[X] US8
 
 ## How to Use
 

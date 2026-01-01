@@ -183,6 +183,7 @@ fun PopularSection(
                 RoomItemCard(
                     roomName = it.name,
                     houseName = it.house,
+                    floor = it.floor,
                     isRoom = it.type == LocationType.ROOM,
                     icon = it.type.icon,
                     onClick = { navigateCallback(it) }

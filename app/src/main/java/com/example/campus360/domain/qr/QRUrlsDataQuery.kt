@@ -10,4 +10,8 @@ object QRUrlsDataQuery {
     fun getRoom(url: String): String? {
         return QRUrlsData.getQRUrls()[url]
     }
+
+    fun getUrl(roomName: String): String? {
+        return QRUrlsData.getQRUrls().filterValues { it.equals(roomName, ignoreCase = true) }.keys.firstOrNull()
+    }
 }
