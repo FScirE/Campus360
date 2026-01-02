@@ -6,11 +6,11 @@
 
 Campus 360 is an Android specific app, built for people attending campus, either be it as a student or a lecturer. The apps main focus is to give user's the ability to navigate campus easier. 
 
-<img width="300" style="display: inline-block" alt="Campus360 image 1" src="https://github.com/user-attachments/assets/8ab7b232-ec73-4aeb-91be-a8db47135af3" />
-<img width="300" style="display: inline-block" alt="Campus360 image 2" src="https://github.com/user-attachments/assets/af1f1fd1-766b-495e-9b6b-ff4708988912" />
-<img width="300" style="display: inline-block" alt="Campus360 image 3" src="https://github.com/user-attachments/assets/0964fa65-5575-420e-8ba5-985b6c5dea30" />
-<img width="300" style="display: inline-block" alt="Campus360 image 4" src="https://github.com/user-attachments/assets/9b1b49f8-5dfe-462b-8f6b-d6a6dd3d03ee" />
-<img width="300" style="display: inline-block" alt="Campus360 image 5" src="https://github.com/user-attachments/assets/e0d3af0b-7772-441b-b040-66cd5313a713" />
+<img width="250" style="display: inline-block" alt="Campus360 image 1" src="https://github.com/user-attachments/assets/8ab7b232-ec73-4aeb-91be-a8db47135af3" />
+<img width="250" style="display: inline-block" alt="Campus360 image 2" src="https://github.com/user-attachments/assets/af1f1fd1-766b-495e-9b6b-ff4708988912" />
+<img width="250" style="display: inline-block" alt="Campus360 image 3" src="https://github.com/user-attachments/assets/0964fa65-5575-420e-8ba5-985b6c5dea30" />
+<img width="250" style="display: inline-block" alt="Campus360 image 4" src="https://github.com/user-attachments/assets/9b1b49f8-5dfe-462b-8f6b-d6a6dd3d03ee" />
+<img width="250" style="display: inline-block" alt="Campus360 image 5" src="https://github.com/user-attachments/assets/e0d3af0b-7772-441b-b040-66cd5313a713" />
 
 ## Architecture Overview
 
