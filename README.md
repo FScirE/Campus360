@@ -12,6 +12,8 @@ TODO: Add one or more screenshots of the app, when you finalized the UI.
 
 <img width="600" height="600" alt="Context diagram" src="https://github.com/user-attachments/assets/7d6368f0-00e5-447e-9aed-45dfab34d8a8" />
 
+<img width="1550" height="1050" alt="campus360" src="https://github.com/user-attachments/assets/5f9a639e-73a7-4704-afb5-1c7997344b21" />
+
 ## User Stories
 
 | **#** | **As a <type of user>** | **I want/need to <perform a task>**                                | **so that <achieve some goal>**                               | **Acceptance Criteria**                                                                                                                                                                                                                                                                                                                                                                         |
