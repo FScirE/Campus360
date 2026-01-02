@@ -7,19 +7,22 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.*
 import com.example.campus360.domain.location.LocationType
 import com.example.campus360.domain.location.LocationsDataQuery
 import com.example.campus360.ui.HistoryItemCard
 import com.example.campus360.ui.RoomItemCard
+import com.example.campus360.domain.history.HistoryQuery
+
 
 @Composable
 fun HistoryScreen(
     // ADD: onClick parameter
 ) {
-    val history = LocationsDataQuery.getAllLocations()
-    // ADD: Get history using HistoryQuery
+    val context = LocalContext.current
+    val history = HistoryQuery.getHistory(context)
 
     Column(
         modifier = Modifier
@@ -41,11 +44,11 @@ fun HistoryScreen(
             modifier = Modifier
                 .fillMaxWidth()
         ) {
-            items (items = history, key = { it.name }) {
+            items(history.reversed()) { it ->
                 HistoryItemCard(
-                    fromRoomName = "H321",
-                    toRoomName = "Ericsson Space Lab",
-                    pathTime = "2m 10s",
+                    fromRoomName = it.fromLocation,
+                    toRoomName = it.toLocation,
+                    pathTime = it.pathTime,
                     onClick = { println("Clicked on history item") }
                 )
 

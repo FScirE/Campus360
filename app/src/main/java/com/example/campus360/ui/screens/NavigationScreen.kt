@@ -60,6 +60,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.PlaceholderVerticalAlign
@@ -85,17 +86,21 @@ fun NavigationScreen(
     )?.plus(null) // Add null for last step
     var counter by remember { mutableIntStateOf(0) }
 
-    // ADD: Save to history using HistoryQuery
-    addHistoryItem(
-        HistoryItem(
-            fromLocation = start,
-            toLocation = destination,
-            pathTime = GraphQuery.getPathTime(
-                edges = steps ?: emptyList(),
-                startIndex = 0,
+    // Save to history using HistoryQuery
+    val context = LocalContext.current
+
+    if (counter == 0 && steps != null)
+        addHistoryItem(
+            context,
+            HistoryItem(
+                fromLocation = start,
+                toLocation = destination,
+                pathTime = GraphQuery.getPathTime(
+                    edges = steps,
+                    startIndex = 0,
+                )
             )
         )
-    )
 
     if (steps == null) {
         // Error screen
