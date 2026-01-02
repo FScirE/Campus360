@@ -11,42 +11,46 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.*
 import com.example.campus360.domain.location.LocationType
 import com.example.campus360.domain.location.LocationsDataQuery
+import com.example.campus360.ui.HistoryItemCard
 import com.example.campus360.ui.RoomItemCard
 
-@Preview
 @Composable
-fun HistoryScreen() {
+fun HistoryScreen(
+    // ADD: onClick parameter
+) {
     val history = LocationsDataQuery.getAllLocations()
+    // ADD: Get history using HistoryQuery
 
-    LazyColumn (
-        verticalArrangement = Arrangement.Top,
+    Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(all = 24.dp)
+            .padding(horizontal = 24.dp)
     ) {
-        item {
-            Text(
-                text = "Previously Visited Rooms",
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-        }
+        Spacer(Modifier.height(24.dp))
 
-        item {
-            Spacer(Modifier.height(12.dp))
-        }
+        Text(
+            text = "Previously Searched Paths",
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurface
+        )
 
-        items (items = history, key = { it.name }) {
-            RoomItemCard(
-                roomName = it.name,
-                houseName = it.house,
-                isRoom = it.type == LocationType.ROOM,
-                icon = it.type.icon,
-                onClick = { println("Clicked on room: ${it.name}") } //placeholder until merged
-            )
+        Spacer(Modifier.height(12.dp))
 
-            Spacer(modifier = Modifier.height(12.dp))
+        LazyColumn(
+            verticalArrangement = Arrangement.Top,
+            modifier = Modifier
+                .fillMaxWidth()
+        ) {
+            items (items = history, key = { it.name }) {
+                HistoryItemCard(
+                    fromRoomName = "H321",
+                    toRoomName = "Ericsson Space Lab",
+                    pathTime = "2m 10s",
+                    onClick = { println("Clicked on history item") }
+                )
+
+                Spacer(modifier = Modifier.height(12.dp))
+            }
         }
     }
-
 }

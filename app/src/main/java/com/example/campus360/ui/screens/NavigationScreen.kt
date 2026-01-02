@@ -45,6 +45,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.ArrowRight
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Error
+import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -80,6 +81,8 @@ fun NavigationScreen(
         toLocationName = destination
     )?.plus(null) // Add null for last step
     var counter by remember { mutableIntStateOf(0) }
+
+    // ADD: Save to history using HistoryQuery
 
     if (steps == null) {
         // Error screen
@@ -120,8 +123,8 @@ fun NavigationScreen(
                 CurrentStep(
                     destination,
                     start,
-                    steps.count(),
-                    counter
+                    steps,
+                    counter,
                 )
 
                 VisualNavigation(
@@ -135,17 +138,22 @@ fun NavigationScreen(
 }
 
 @Composable
-fun CurrentStep(goalName: String, startName: String, amtSteps: Int, currentStep: Int) {
+fun CurrentStep(
+    goalName: String,
+    startName: String,
+    steps: List<Edge?>,
+    currentStep: Int
+) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .wrapContentHeight()
             .background(MaterialTheme.colorScheme.primary)
-            .padding(start = 24.dp, bottom = 24.dp)
+            .padding(start = 20.dp, end = 20.dp, bottom = 20.dp)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
+            horizontalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             Text(
                 text = startName,
@@ -168,11 +176,44 @@ fun CurrentStep(goalName: String, startName: String, amtSteps: Int, currentStep:
 
         Spacer(Modifier.height(height = 4.dp))
 
-        Text(
-            text = "Step ${currentStep + 1} of $amtSteps",
-            color = MaterialTheme.colorScheme.onPrimary,
-            style = MaterialTheme.typography.labelLarge
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(
+                text = "Step ${currentStep + 1} of ${steps.count()}",
+                color = MaterialTheme.colorScheme.onPrimary,
+                style = MaterialTheme.typography.labelLarge
+            )
+
+            val timeRemaining = GraphQuery.getPathTime(steps, currentStep)
+            if (timeRemaining != "") {
+                Text(
+                    buildAnnotatedString {
+                        appendInlineContent("clock")
+                        append(" ")
+                        append(timeRemaining)
+                    },
+                    inlineContent = mapOf(
+                        "clock" to InlineTextContent(
+                            Placeholder(
+                                1.em,
+                                1.em,
+                                PlaceholderVerticalAlign.Center
+                            )
+                        ) {
+                            Icon(
+                                Icons.Default.Timer,
+                                contentDescription = "Estimated time remaining",
+                                tint = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
+                    ),
+                    color = MaterialTheme.colorScheme.onPrimary,
+                    style = MaterialTheme.typography.titleSmall
+                )
+            }
+        }
     }
 }
 
