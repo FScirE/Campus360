@@ -77,4 +77,6 @@ dependencies {
     implementation ("androidx.camera:camera-view:1.5.2")
 
     implementation ("androidx.lifecycle:lifecycle-viewmodel-compose:2.6.1")
+
+    testImplementation("io.mockk:mockk:1.14.7")
 }

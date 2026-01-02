@@ -1,5 +1,6 @@
 package com.example.campus360
 
+import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.isNotDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -37,10 +38,12 @@ class MainActivityTests {
         composeTestRule.onNodeWithText("Search for a room...").assertExists()
     }
 
-    // Checks if top bar title is hidden when not on home screen
+    // Checks if top bar title is hidden when on home screen, and shown when not
     @Test
     fun topBarTitleHide() {
         assert(composeTestRule.onNodeWithTag("topTitle").isNotDisplayed())
+        composeTestRule.onNodeWithText("Overview").performClick()
+        assert(composeTestRule.onNodeWithTag("topTitle").isDisplayed())
     }
 
     // Nav
@@ -60,7 +63,7 @@ class MainActivityTests {
     @Test
     fun bottomNav_historyNav() {
         composeTestRule.onNodeWithText("History").performClick()
-        composeTestRule.onNodeWithText("Previously Visited Rooms").assertExists()
+        composeTestRule.onNodeWithText("Previously Searched Paths").assertExists()
     }
 
     @Test
