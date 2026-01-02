@@ -19,15 +19,18 @@ import com.example.campus360.domain.history.HistoryQuery
 
 @Composable
 fun HistoryScreen(
-    // ADD: onClick parameter
+    onHistoryItemClick: (start: String, goal: String) -> Unit
 ) {
-    val context = LocalContext.current
-    val history = HistoryQuery.getHistory(context)
+    val history = HistoryQuery.getHistory()
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = 24.dp)
+            .padding(
+                start = 24.dp,
+                end = 24.dp,
+                bottom = 1.dp
+            )
     ) {
         Spacer(Modifier.height(24.dp))
 
@@ -44,12 +47,12 @@ fun HistoryScreen(
             modifier = Modifier
                 .fillMaxWidth()
         ) {
-            items(history.reversed()) { it ->
+            items(history.reversed()) {
                 HistoryItemCard(
                     fromRoomName = it.fromLocation,
                     toRoomName = it.toLocation,
                     pathTime = it.pathTime,
-                    onClick = { println("Clicked on history item") }
+                    onClick = { onHistoryItemClick(it.fromLocation, it.toLocation) }
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))

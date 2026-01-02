@@ -86,22 +86,6 @@ fun NavigationScreen(
     )?.plus(null) // Add null for last step
     var counter by remember { mutableIntStateOf(0) }
 
-    // Save to history using HistoryQuery
-    val context = LocalContext.current
-
-    if (counter == 0 && steps != null)
-        addHistoryItem(
-            context,
-            HistoryItem(
-                fromLocation = start,
-                toLocation = destination,
-                pathTime = GraphQuery.getPathTime(
-                    edges = steps,
-                    startIndex = 0,
-                )
-            )
-        )
-
     if (steps == null) {
         // Error screen
 
@@ -127,6 +111,19 @@ fun NavigationScreen(
         }
     }
     else {
+        // Add to history
+        addHistoryItem(
+            LocalContext.current,
+            HistoryItem(
+                fromLocation = start,
+                toLocation = destination,
+                pathTime = GraphQuery.getPathTime(
+                    edges = steps,
+                    startIndex = 0,
+                )
+            )
+        )
+
         // Navigation screen
 
         val currentStep = steps[counter]

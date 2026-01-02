@@ -98,20 +98,20 @@ fun MainScreen() {
             modifier = Modifier.padding(innerPadding)
         ) {
             // Main screens
-            composable(Screens.OVERVIEW) { OverviewScreen { startNavigation(navController, it.name) } }
-            composable(Screens.SEARCH) { SearchScreen { startNavigation(navController, it.name) } }
-            composable(Screens.HISTORY) { HistoryScreen() }
+            composable(Screens.OVERVIEW) { OverviewScreen { startSetRoom(navController, it.name) } }
+            composable(Screens.SEARCH) { SearchScreen { startSetRoom(navController, it.name) } }
+            composable(Screens.HISTORY) { HistoryScreen { start, goal ->
+                startNavigation(navController, start, goal)
+            } }
 
             // Navigation
-            composable("${Screens.STARTNAV}/{location}",listOf(
+            composable("${Screens.SETSTART}/{location}",listOf(
                 navArgument("location") { type = NavType.StringType }
             )) {
                 val locationString = it.arguments?.getString("location")
                 if (locationString != null) {
                     SetRoomScreen(locationString) { room ->
-                        val encodedDestination = Uri.encode(locationString)
-                        val encodedCurrent = Uri.encode(room.name)
-                        navController.navigate("${Screens.NAVIGATION}/$encodedDestination/$encodedCurrent")
+                        startNavigation(navController, locationString, room.name)
                     }
                 }
             }
@@ -170,11 +170,17 @@ object Screens {
     const val SEARCH = "search"
     const val OVERVIEW = "overview"
     const val HISTORY = "history"
-    const val STARTNAV = "setroomscreen"
+    const val SETSTART = "setroomscreen"
     const val NAVIGATION = "navigation"
 }
 
-fun startNavigation(navController: NavHostController, locationString: String) {
+fun startSetRoom(navController: NavHostController, locationString: String) {
     val encoded = Uri.encode(locationString)
-    navController.navigate("${Screens.STARTNAV}/$encoded")
+    navController.navigate("${Screens.SETSTART}/$encoded")
+}
+
+fun startNavigation(navController: NavController, startString: String, goalString: String) {
+    val encodedGoal = Uri.encode(goalString)
+    val encodedStart = Uri.encode(startString)
+    navController.navigate("${Screens.NAVIGATION}/$goalString/$startString")
 }

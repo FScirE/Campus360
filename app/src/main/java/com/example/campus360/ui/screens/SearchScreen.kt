@@ -44,7 +44,7 @@ fun SearchScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            //.background(Color(0xfff2f2f2)) // Use color theme later
+            .padding(bottom = 1.dp)
     ) {
         HeaderSection(navigateCallback)
         PopularSection(navigateCallback)

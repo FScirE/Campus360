@@ -4,39 +4,39 @@ import android.content.Context
 import com.example.campus360.domain.history.HistoryItem
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.FileNotFoundException
 
 object History {
     private var history = mutableListOf<HistoryItem>()
-    private var isLoaded = false
 
     fun load(context: Context) {
-        if (isLoaded) {
-            return
-        }
-        isLoaded = true
-
         history = mutableListOf()
 
-        val inputStream = context.openFileInput("history.json")
-        val jsonText = inputStream.bufferedReader().readText()
-        val jsonArray = JSONArray(jsonText)
+        try {
+            val inputStream = context.openFileInput("history.json")
+            val jsonText = inputStream.bufferedReader().readText()
+            val jsonArray = JSONArray(jsonText)
 
-        for (i in 0 until jsonArray.length()) {
-            val obj = jsonArray.getJSONObject(i)
-            val fromLocation = obj.getString("fromLocation")
-            val toLocation = obj.getString("toLocation")
-            val pathTime = obj.getString("pathTime")
-            history.add(
-                HistoryItem(
-                    fromLocation = fromLocation,
-                    toLocation = toLocation,
-                    pathTime = pathTime
+            for (i in 0 until jsonArray.length()) {
+                val obj = jsonArray.getJSONObject(i)
+                val fromLocation = obj.getString("fromLocation")
+                val toLocation = obj.getString("toLocation")
+                val pathTime = obj.getString("pathTime")
+                history.add(
+                    HistoryItem(
+                        fromLocation = fromLocation,
+                        toLocation = toLocation,
+                        pathTime = pathTime
+                    )
                 )
-            )
+            }
+        }
+        catch(e: FileNotFoundException) {
+            println("No previous history")
         }
     }
 
-    fun write(context: Context, newHistory: List<HistoryItem>) {
+    fun setHistory(context: Context, newHistory: List<HistoryItem>) {
         history = newHistory.toMutableList()
 
         val jsonArray = JSONArray()
