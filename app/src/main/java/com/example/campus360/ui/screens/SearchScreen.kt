@@ -1,5 +1,6 @@
 package com.example.campus360.ui.screens
 
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -25,6 +26,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
@@ -111,6 +113,7 @@ fun HeaderSection(
 
             Spacer(modifier = Modifier.height(8.dp))
 
+            val context = LocalContext.current
             SearchBar(
                 value = searchField,
                 onTextFieldChange = { searchField = it },
@@ -124,6 +127,8 @@ fun HeaderSection(
                     val target = filteredLocations.find { it.name.equals(searchField.text, ignoreCase = true) }
                     if (target != null)
                         navigateCallback(target)
+                    else
+                        Toast.makeText(context, "Not a valid location!", Toast.LENGTH_SHORT).show()
                 },
                 onFiltersOpen = {
                     filtersOpen = true
