@@ -69,6 +69,9 @@ import androidx.navigation.NavDirections
 import com.example.campus360.R
 import com.example.campus360.domain.graph.Edge
 import com.example.campus360.domain.graph.GraphQuery
+import com.example.campus360.domain.history.HistoryItem
+import com.example.campus360.domain.history.HistoryQuery
+import com.example.campus360.domain.history.HistoryQuery.addHistoryItem
 import kotlin.math.sign
 
 @Composable
@@ -83,6 +86,16 @@ fun NavigationScreen(
     var counter by remember { mutableIntStateOf(0) }
 
     // ADD: Save to history using HistoryQuery
+    addHistoryItem(
+        HistoryItem(
+            fromLocation = start,
+            toLocation = destination,
+            pathTime = GraphQuery.getPathTime(
+                edges = steps ?: emptyList(),
+                startIndex = 0,
+            )
+        )
+    )
 
     if (steps == null) {
         // Error screen
