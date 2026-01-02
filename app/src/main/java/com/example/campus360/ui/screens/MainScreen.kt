@@ -182,5 +182,5 @@ fun startSetRoom(navController: NavHostController, locationString: String) {
 fun startNavigation(navController: NavController, startString: String, goalString: String) {
     val encodedGoal = Uri.encode(goalString)
     val encodedStart = Uri.encode(startString)
-    navController.navigate("${Screens.NAVIGATION}/$goalString/$startString")
+    navController.navigate("${Screens.NAVIGATION}/$encodedGoal/$encodedStart")
 }
