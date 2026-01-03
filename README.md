@@ -15,7 +15,7 @@ Campus 360 is an Android specific app, built for people attending campus, either
 ## Architecture Overview
 
 <img width="600" height="600" alt="Context diagram" src="https://github.com/user-attachments/assets/7d6368f0-00e5-447e-9aed-45dfab34d8a8" />
-<img width="2000" height="960" alt="Architecture diagram" src="https://github.com/user-attachments/assets/b13bf27d-c6de-4a11-8c85-112f123b8302" />
+<img width="2080" height="960" alt="Architecture diagram" src="https://github.com/user-attachments/assets/622d5cfd-6d14-4f7d-a9d9-62999f9d8f3e" />
 
 ## User Stories
 
