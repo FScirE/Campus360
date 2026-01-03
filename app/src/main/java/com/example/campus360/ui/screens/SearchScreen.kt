@@ -189,7 +189,8 @@ fun PopularSection(
                     floor = it.floor,
                     isRoom = it.type == LocationType.ROOM,
                     icon = it.type.icon,
-                    onClick = { navigateCallback(it) }
+                    onClick = { navigateCallback(it) },
+                    testTag = "popularRoom_${it.name}"
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))

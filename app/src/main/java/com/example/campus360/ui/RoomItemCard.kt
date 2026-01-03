@@ -29,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.campus360.domain.qr.QRUrlsDataQuery
 
@@ -38,7 +39,8 @@ fun RoomItemCard(
     houseName: Char,
     floor: Int, isRoom:
     Boolean, icon: ImageVector?,
-    onClick: () -> Unit = {}
+    onClick: () -> Unit = {},
+    testTag: String
 ) {
     val uriHandler = LocalUriHandler.current
 
@@ -52,6 +54,7 @@ fun RoomItemCard(
             .fillMaxWidth()
             .height(72.dp)
             .border(1.dp, color = MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(8.dp))
+            .testTag(testTag)
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
