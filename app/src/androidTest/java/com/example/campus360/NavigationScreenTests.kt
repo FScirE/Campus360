@@ -29,47 +29,39 @@ class NavigationScreenTests {
         composeTestRule.onNodeWithTag("searchField").performImeAction()
     }
 
-    // Nav arrows
+    // Navigation
     @Test
-    fun navigationScreen_interactArrowForwardBack() {
+    fun navigationScreen_forwardAndBack() {
+        //arrow forward and back
         composeTestRule.onNodeWithContentDescription("Forward").performClick()
         composeTestRule.onNodeWithText("Step 2 of 6").assertExists()
         composeTestRule.onNodeWithContentDescription("Back").performClick()
         composeTestRule.onNodeWithText("Step 1 of 6").assertExists()
-    }
 
-    // Nav slide
-    @Test
-    fun navigationScreen_interactSwipeForwardBack() {
+        // nav swipe forward and back
         composeTestRule.onNodeWithTag("nav" , useUnmergedTree = true ).performTouchInput { swipeLeft() }
         composeTestRule.onNodeWithText("Step 2 of 6").assertExists()
         composeTestRule.onNodeWithTag("nav" , useUnmergedTree = true).performTouchInput { swipeRight() }
         composeTestRule.onNodeWithText("Step 1 of 6").assertExists()
-    }
 
-    // Nav logic
-    @Test
-    fun navigationScreen_endReached() {
+        // nav bounds back (multiple times)
+        repeat(3) {
+            composeTestRule.onNodeWithContentDescription("Back").performClick()
+        }
+        composeTestRule.onNodeWithText("Step 1 of 6").assertExists()
+
+        // end reach
         repeat(5) {
             composeTestRule.onNodeWithContentDescription("Forward").performClick()
         }
         composeTestRule.onNodeWithText("Step 6 of 6").assertExists()
         composeTestRule.onNodeWithText("You have reached your destination!" , useUnmergedTree = true).assertExists()
-    }
 
-    @Test
-    fun navigationScreen_navBoundsBack() {
-        composeTestRule.onNodeWithText("Step 1 of 6").assertExists()
-        composeTestRule.onNodeWithContentDescription("Back").performClick()
-        composeTestRule.onNodeWithContentDescription("Back").performClick()
-        composeTestRule.onNodeWithText("Step 1 of 6").assertExists()
-    }
-
-    @Test
-    fun navigationScreen_navBoundsForward() {
-        repeat(8) {
+        // nav bound forward (multiple times)
+        repeat(3) {
             composeTestRule.onNodeWithContentDescription("Forward").performClick()
         }
         composeTestRule.onNodeWithText("Step 6 of 6").assertExists()
+
     }
 }
