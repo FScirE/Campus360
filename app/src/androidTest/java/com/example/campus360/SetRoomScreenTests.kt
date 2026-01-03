@@ -3,6 +3,7 @@ package com.example.campus360
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -80,64 +81,67 @@ class SetRoomScreenTests {
         composeTestRule.onNodeWithTag("searchSuggestion_Library" , useUnmergedTree = true).assertDoesNotExist()
     }
     */
-    // filter specific
+
+    // filter
     @Test
-    fun setRoomScreen_filtersOpen() {
+    fun setRoomScreen_filters() {
+        // open
         composeTestRule.onNodeWithContentDescription("Filter").performClick()
         composeTestRule.onNodeWithText("Select filters").assertExists()
-    }
 
-    @Test
-    fun setRoomScreen_filtersCancel() {
-        composeTestRule.onNodeWithContentDescription("Filter").performClick()
-        composeTestRule.onNodeWithText("Cancel").performClick()
-        composeTestRule.onNodeWithText("Select filters").assertDoesNotExist()
-    }
-
-    @Test
-    fun setRoomScreen_filtersType() {
-        composeTestRule.onNodeWithContentDescription("Filter").performClick()
+        // filters type
         composeTestRule.onNodeWithTag("filterType", useUnmergedTree = true).performClick()
         composeTestRule.onNodeWithTag("dropdownItem_Library", useUnmergedTree = true).performClick()
         composeTestRule.onNodeWithText("Confirm" , useUnmergedTree = true).performClick()
         composeTestRule.onNodeWithContentDescription("Clear filters").assertExists()
-    }
 
-    @Test
-    fun setRoomScreen_filtersHouse() {
+        // clear filter
+        composeTestRule.onNodeWithContentDescription("Clear filters").performClick()
+        composeTestRule.onNodeWithContentDescription("Clear filters").assertDoesNotExist()
+
+        // filters house
         composeTestRule.onNodeWithContentDescription("Filter").performClick()
         composeTestRule.onNodeWithTag("filterHouse", useUnmergedTree = true).performClick()
         composeTestRule.onNodeWithTag("dropdownItem_G", useUnmergedTree = true).performClick()
         composeTestRule.onNodeWithText("Confirm" , useUnmergedTree = true).performClick()
         composeTestRule.onNodeWithContentDescription("Clear filters").assertExists()
-    }
 
-    @Test
-    fun setRoomScreen_filtersRoom() {
+        // clear filter
+        composeTestRule.onNodeWithContentDescription("Clear filters").performClick()
+        composeTestRule.onNodeWithContentDescription("Clear filters").assertDoesNotExist()
+
+        // filters floor
         composeTestRule.onNodeWithContentDescription("Filter").performClick()
         composeTestRule.onNodeWithTag("filterFloor", useUnmergedTree = true).performClick()
         composeTestRule.onNodeWithTag("dropdownItem_3", useUnmergedTree = true).performClick()
         composeTestRule.onNodeWithText("Confirm" , useUnmergedTree = true).performClick()
         composeTestRule.onNodeWithContentDescription("Clear filters").assertExists()
-    }
 
-    @Test
-    fun setRoomScreen_filtersClear() {
-        composeTestRule.onNodeWithContentDescription("Filter").performClick()
-        composeTestRule.onNodeWithTag("filterFloor", useUnmergedTree = true).performClick()
-        composeTestRule.onNodeWithTag("dropdownItem_3", useUnmergedTree = true).performClick()
-        composeTestRule.onNodeWithText("Confirm" , useUnmergedTree = true).performClick()
+        // clear filter
         composeTestRule.onNodeWithContentDescription("Clear filters").performClick()
-        composeTestRule.onNodeWithContentDescription("Filter").assertExists()
+        composeTestRule.onNodeWithContentDescription("Clear filters").assertDoesNotExist()
+
+        // filters cancel
+        composeTestRule.onNodeWithContentDescription("Filter").performClick()
+        composeTestRule.onNodeWithText("Cancel").performClick()
+        composeTestRule.onNodeWithText("Select filters").assertDoesNotExist()
+
     }
 
-    // Qr scanner
+    // Qr scanner (look more into later)
 
     @Test
     fun setRoomScreen_qrScannerPermission() {
         composeTestRule.onNodeWithText("Scan QR Code").performClick()
-        composeTestRule.onNodeWithText("Cancel").assertExists()
-    }
+        // check for alert
+        if(composeTestRule.onNodeWithText("Only this time" , useUnmergedTree = true).isDisplayed()) {
+            composeTestRule.onNodeWithText("Only this time" , useUnmergedTree = true).performClick()
+        }
 
+        // cancel
+        composeTestRule.onNodeWithText("Cancel").assertExists()
+        composeTestRule.onNodeWithText("Cancel").performClick()
+        composeTestRule.onNodeWithText("Where Are You?").assertExists()
+    }
 
 }
