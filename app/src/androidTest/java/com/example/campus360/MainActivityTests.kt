@@ -41,36 +41,29 @@ class MainActivityTests {
     // Checks if top bar title is hidden when on home screen, and shown when not
     @Test
     fun topBarTitleHide() {
-        assert(composeTestRule.onNodeWithTag("topTitle").isNotDisplayed())
+        composeTestRule.onNodeWithTag("topTitle" , useUnmergedTree = true).assertDoesNotExist()
         composeTestRule.onNodeWithText("Overview").performClick()
-        assert(composeTestRule.onNodeWithTag("topTitle").isDisplayed())
+        composeTestRule.onNodeWithTag("topTitle" , useUnmergedTree = true).assertExists()
     }
 
-    // Nav
+    // Full navigation
     @Test
     fun bottomNav_overviewNav() {
+        // overview
         composeTestRule.onNodeWithText("Overview").performClick()
         composeTestRule.onNodeWithText("Select a building to see its rooms").assertExists()
-    }
 
-    @Test
-    fun bottomNav_returnHomeNav() {
-        composeTestRule.onNodeWithText("Overview").performClick()
+        // return home test
         composeTestRule.onNodeWithText("Home").performClick()
         composeTestRule.onNodeWithText("Search for a room...").assertExists()
-    }
 
-    @Test
-    fun bottomNav_historyNav() {
+        //history
         composeTestRule.onNodeWithText("History").performClick()
         composeTestRule.onNodeWithText("Previously Searched Paths").assertExists()
-    }
 
-    @Test
-    fun topNav_back() {
-        composeTestRule.onNodeWithText("Overview").performClick()
+        // nav back
         composeTestRule.onNodeWithTag("topBack").performClick()
         composeTestRule.onNodeWithText("Search for a room...").assertExists()
-    }
 
+    }
 }

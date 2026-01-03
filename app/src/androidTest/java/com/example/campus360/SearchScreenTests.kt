@@ -8,7 +8,6 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextInput
@@ -32,39 +31,34 @@ class SearchScreenTests {
 
     @Test
     fun searchScreen_searchSuggestions() {
+        // suggestion present
         composeTestRule.onNodeWithText("Search for a room...").performClick()
         composeTestRule.onNodeWithText("Search for a room...").performTextInput("H")
         composeTestRule.waitUntil(timeoutMillis = 5000) {
             composeTestRule.onAllNodes(hasTestTag("searchSuggestion_H320"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
         }
         composeTestRule.onAllNodes(hasTestTag("searchSuggestion_H320"), useUnmergedTree = true).onFirst().assertExists()
+
+        // click
+        composeTestRule.onAllNodes(hasTestTag("searchSuggestion_H320"), useUnmergedTree = true).onFirst().performClick()
+        composeTestRule.onNodeWithTag("searchField" , useUnmergedTree = true).assert(hasText("H320" , substring = false))
     }
 
     @Test
-    fun searchScreen_searchSuggestionClick() {
-        composeTestRule.onNodeWithText("Search for a room...").performClick()
-        composeTestRule.onNodeWithText("Search for a room...").performTextInput("G")
-        composeTestRule.onAllNodes(hasTestTag("searchSuggestion_G312"), useUnmergedTree = true).onFirst().performClick()
-        composeTestRule.onNodeWithTag("searchField" , useUnmergedTree = true).assert(hasText("G312" , substring = false))
-    }
-
-    @Test
-    fun searchScreen_searchTextStays() {
-        composeTestRule.onNodeWithText("Search for a room...").performClick()
-        composeTestRule.onNodeWithText("Search for a room...").performTextInput("G312")
-        composeTestRule.onNodeWithTag("logo", useUnmergedTree = true).performClick()
-        composeTestRule.onNodeWithTag("searchField", useUnmergedTree = true).assert(hasText("G312" , substring = false))
-    }
-
-    @Test
-    fun searchScreen_searchShowsWrong() {
+    fun searchScreen_searchShowsWrongAndStays() {
+        // wrong
         composeTestRule.onNodeWithText("Search for a room...").performClick()
         composeTestRule.onNodeWithText("Search for a room...").performTextInput("Wrong")
         composeTestRule.onNodeWithTag("searchSuggestion_Wrong", useUnmergedTree = true).assertDoesNotExist()
+
+        // stays
+        composeTestRule.onNodeWithTag("logo", useUnmergedTree = true).performClick()
+        composeTestRule.onNodeWithTag("searchField", useUnmergedTree = true).assert(hasText("Wrong" , substring = false))
     }
 
     @Test
     fun searchScreen_searchEnter() {
+        // search enter
         composeTestRule.onNodeWithText("Search for a room...").performClick()
         composeTestRule.onNodeWithText("Search for a room...").performTextInput("Multisalen")
         composeTestRule.onNodeWithTag("searchField").performImeAction()
@@ -74,53 +68,48 @@ class SearchScreenTests {
 
     // filter specific
     @Test
-    fun searchScreen_filtersOpen() {
+    fun searchScreen_filters() {
+        // open
         composeTestRule.onNodeWithContentDescription("Filter").performClick()
         composeTestRule.onNodeWithText("Select filters").assertExists()
-    }
 
-    @Test
-    fun searchScreen_filtersCancel() {
-        composeTestRule.onNodeWithContentDescription("Filter").performClick()
-        composeTestRule.onNodeWithText("Cancel").performClick()
-        composeTestRule.onNodeWithText("Select filters").assertDoesNotExist()
-    }
-
-    @Test
-    fun searchScreen_filtersType() {
-        composeTestRule.onNodeWithContentDescription("Filter").performClick()
+        // filters type
         composeTestRule.onNodeWithTag("filterType", useUnmergedTree = true).performClick()
         composeTestRule.onNodeWithTag("dropdownItem_Library", useUnmergedTree = true).performClick()
         composeTestRule.onNodeWithText("Confirm" , useUnmergedTree = true).performClick()
         composeTestRule.onNodeWithContentDescription("Clear filters").assertExists()
-    }
 
-    @Test
-    fun searchScreen_filtersHouse() {
+        // clear filter
+        composeTestRule.onNodeWithContentDescription("Clear filters").performClick()
+        composeTestRule.onNodeWithContentDescription("Clear filters").assertDoesNotExist()
+
+        // filters house
         composeTestRule.onNodeWithContentDescription("Filter").performClick()
         composeTestRule.onNodeWithTag("filterHouse", useUnmergedTree = true).performClick()
         composeTestRule.onNodeWithTag("dropdownItem_G", useUnmergedTree = true).performClick()
         composeTestRule.onNodeWithText("Confirm" , useUnmergedTree = true).performClick()
         composeTestRule.onNodeWithContentDescription("Clear filters").assertExists()
-    }
 
-    @Test
-    fun searchScreen_filtersRoom() {
+        // clear filter
+        composeTestRule.onNodeWithContentDescription("Clear filters").performClick()
+        composeTestRule.onNodeWithContentDescription("Clear filters").assertDoesNotExist()
+
+        // filters floor
         composeTestRule.onNodeWithContentDescription("Filter").performClick()
         composeTestRule.onNodeWithTag("filterFloor", useUnmergedTree = true).performClick()
         composeTestRule.onNodeWithTag("dropdownItem_3", useUnmergedTree = true).performClick()
         composeTestRule.onNodeWithText("Confirm" , useUnmergedTree = true).performClick()
         composeTestRule.onNodeWithContentDescription("Clear filters").assertExists()
-    }
 
-    @Test
-    fun searchScreen_filtersClear() {
-        composeTestRule.onNodeWithContentDescription("Filter").performClick()
-        composeTestRule.onNodeWithTag("filterFloor", useUnmergedTree = true).performClick()
-        composeTestRule.onNodeWithTag("dropdownItem_3", useUnmergedTree = true).performClick()
-        composeTestRule.onNodeWithText("Confirm" , useUnmergedTree = true).performClick()
+        // clear filter
         composeTestRule.onNodeWithContentDescription("Clear filters").performClick()
-        composeTestRule.onNodeWithContentDescription("Filter").assertExists()
+        composeTestRule.onNodeWithContentDescription("Clear filters").assertDoesNotExist()
+
+        // filters cancel
+        composeTestRule.onNodeWithContentDescription("Filter").performClick()
+        composeTestRule.onNodeWithText("Cancel").performClick()
+        composeTestRule.onNodeWithText("Select filters").assertDoesNotExist()
+
     }
 
     //Popular Areas
@@ -130,7 +119,4 @@ class SearchScreenTests {
         composeTestRule.onNodeWithTag("popularRoom_Library").performClick()
         composeTestRule.onNodeWithText("Library").assertExists()
     }
-
-
-
 }

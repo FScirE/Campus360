@@ -3,7 +3,6 @@ package com.example.campus360
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -137,9 +136,6 @@ class SetRoomScreenTests {
     @Test
     fun setRoomScreen_qrScannerPermission() {
         composeTestRule.onNodeWithText("Scan QR Code").performClick()
-
-
-
         composeTestRule.onNodeWithText("Cancel").assertExists()
     }
 
