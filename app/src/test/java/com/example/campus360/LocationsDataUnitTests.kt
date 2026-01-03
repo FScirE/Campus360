@@ -43,25 +43,31 @@ class LocationsDataUnitTests {
     // Test LocationsDataQuery
 
     @Test
+    fun test_getAllLocations() {
+        val result = LocationsDataQuery.getAllLocations()
+        assertEquals(mockLocations, result)
+    }
+
+    @Test
     fun test_getPOIs() {
         val result = LocationsDataQuery.getPOIs()
-        assertEquals(result, listOf(
+        assertEquals(listOf(
             mockLocations[1],
             mockLocations[2]
-        ))
+        ), result)
     }
 
     @Test
     fun test_getFilteredEmpty() {
         // Test default
         val resultDefault = LocationsDataQuery.getFilteredLocations()
-        assertEquals(resultDefault, mockLocations)
+        assertEquals(mockLocations, resultDefault)
 
         // Test with default as empty
         val resultEmptyDefault = LocationsDataQuery.getFilteredLocations(
             emptyDefault = true
         )
-        assertEquals(resultEmptyDefault, emptyList<Location>())
+        assertEquals(emptyList<Location>(), resultEmptyDefault)
     }
 
     @Test
@@ -70,34 +76,34 @@ class LocationsDataUnitTests {
         val resultFilterName = LocationsDataQuery.getFilteredLocations(
             nameFilter = "32"
         )
-        assertEquals(resultFilterName, listOf(
+        assertEquals(listOf(
             mockLocations[0],
             mockLocations[3]
-        ))
+        ), resultFilterName)
 
         // Filter by only type
         val resultFilterType = LocationsDataQuery.getFilteredLocations(
             typeFilter = LocationType.CAFETERIA
         )
-        assertEquals(resultFilterType, listOf(
+        assertEquals(listOf(
             mockLocations[1],
             mockLocations[2]
-        ))
+        ), resultFilterType)
 
         // Filter by house
         val resultFilterHouse = LocationsDataQuery.getFilteredLocations(
             houseFilter = 'C'
         )
-        assertEquals(resultFilterHouse, emptyList<Location>())
+        assertEquals(emptyList<Location>(), resultFilterHouse)
 
         // Filter by only floor
         val resultFilterFloor = LocationsDataQuery.getFilteredLocations(
             floorFilter = 1
         )
-        assertEquals(resultFilterFloor, listOf(
+        assertEquals(listOf(
             mockLocations[1],
             mockLocations[5]
-        ))
+        ), resultFilterFloor)
     }
 
     @Test
@@ -107,15 +113,25 @@ class LocationsDataUnitTests {
             nameFilter = "1",
             floorFilter = 3
         )
-        assertEquals(resultFilterNameFloor, listOf(
+        assertEquals(listOf(
             mockLocations[4]
-        ))
+        ), resultFilterNameFloor)
 
         // Filter by both type and house
         val resultFilterTypeHouse = LocationsDataQuery.getFilteredLocations(
             typeFilter = LocationType.CAFETERIA,
             houseFilter = 'G'
         )
-        assertEquals(resultFilterTypeHouse, emptyList<Location>())
+        assertEquals(emptyList<Location>(), resultFilterTypeHouse)
+    }
+
+    @Test
+    fun test_getLocation() {
+        val result = LocationsDataQuery.getLocation("h321") // Case insensitive
+        assertEquals(mockLocations[0], result)
+
+        // Try to get location that does not exist
+        val resultNotExists = LocationsDataQuery.getLocation("Hello World!")
+        assertEquals(null, resultNotExists)
     }
 }

@@ -32,7 +32,7 @@ object LocationsDataQuery {
 
     fun getLocation(
         name: String
-    ): Location {
-        return LocationsData.getLocations().first { it.name == name }
+    ): Location? {
+        return LocationsData.getLocations().find { it.name.equals(name, ignoreCase = true) }
     }
 }

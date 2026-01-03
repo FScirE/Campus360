@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -23,6 +24,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -59,10 +61,37 @@ fun SetRoomScreen(
 ) {
     val goalLocation = LocationsDataQuery.getLocation(locationString)
 
-    Column {
-        SelectedDestination(goalLocation)
-        EnterRoom(setStartCallback, goalLocation)
+    if (goalLocation != null) {
+        Column {
+            SelectedDestination(goalLocation)
+            EnterRoom(setStartCallback, goalLocation)
+        }
     }
+    else {
+        // Error screen
+
+        Column(
+            modifier = Modifier.fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Icon(
+                imageVector = Icons.Default.Error,
+                tint = MaterialTheme.colorScheme.secondary,
+                contentDescription = "Error",
+                modifier = Modifier.size(48.dp)
+            )
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            Text(
+                text = "Setting start failed",
+                color = MaterialTheme.colorScheme.onSurface,
+                style = MaterialTheme.typography.titleMedium
+            )
+        }
+    }
+
 }
 
 @Composable
@@ -137,7 +166,7 @@ fun EnterRoom(
             .padding(bottom = 24.dp)
     ) {
         Text(
-            text = "Where Are You?",
+            text = "Where are you?",
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.onSurface
         )
