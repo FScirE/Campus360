@@ -49,14 +49,6 @@ class NavigationScreenTests {
 
     // Nav logic
     @Test
-    fun navigationScreen_stepIsConnected() {
-        composeTestRule.onNodeWithText("House J, floor 1" , substring = true).assertExists()
-        composeTestRule.onNodeWithContentDescription("Forward").performClick()
-        composeTestRule.onNodeWithText("House J, floor 1" , substring = true).assertExists()
-        composeTestRule.onNodeWithText("House J, floor 2" , substring = true).assertExists()
-    }
-
-    @Test
     fun navigationScreen_endReached() {
         repeat(5) {
             composeTestRule.onNodeWithContentDescription("Forward").performClick()

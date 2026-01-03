@@ -138,9 +138,8 @@ class SetRoomScreenTests {
     fun setRoomScreen_qrScannerPermission() {
         composeTestRule.onNodeWithText("Scan QR Code").performClick()
 
-        if(composeTestRule.onNodeWithText("Allow").isDisplayed()) {
-            composeTestRule.onNodeWithText("Allow").performClick()
-        }
+
+
         composeTestRule.onNodeWithText("Cancel").assertExists()
     }
 

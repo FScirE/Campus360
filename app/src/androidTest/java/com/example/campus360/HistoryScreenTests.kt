@@ -25,7 +25,7 @@ class HistoryScreenTests {
 
     @Before
     fun setup() {
-        composeTestRule.onNodeWithTag("History").performClick()
+        composeTestRule.onNodeWithText("History").performClick()
     }
 
 }
