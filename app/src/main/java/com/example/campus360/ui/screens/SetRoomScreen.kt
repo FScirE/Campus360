@@ -2,6 +2,7 @@ package com.example.campus360.ui.screens
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
@@ -154,6 +155,8 @@ fun EnterRoom(
                 val target = filteredLocations.find { it.name.equals(searchQuery.text, ignoreCase = true) }
                 if (target != null && goalLocation.name != target.name)
                     setStartCallback(target)
+                else
+                    Toast.makeText(context, "Not a valid location!", Toast.LENGTH_SHORT).show()
             },
             onFiltersOpen = {
                 filtersOpen = true
@@ -212,7 +215,11 @@ fun EnterRoom(
                 modifier = Modifier
                     .fillMaxWidth(0.75f)
                     .height(52.dp)
-                    .border(1.dp, color = MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(8.dp))
+                    .border(
+                        1.dp,
+                        color = MaterialTheme.colorScheme.primary,
+                        shape = RoundedCornerShape(8.dp)
+                    )
                     .clickable {
                         // From docs
                         when {
@@ -222,6 +229,7 @@ fun EnterRoom(
                             ) == PackageManager.PERMISSION_GRANTED -> {
                                 qrScannerOpen = true // Open if already given permissions
                             }
+
                             else -> {
                                 cameraPermission.launch(Manifest.permission.CAMERA) // Request permission
                             }

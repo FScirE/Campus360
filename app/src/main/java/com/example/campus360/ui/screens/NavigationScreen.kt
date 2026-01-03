@@ -61,6 +61,7 @@ import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.PlaceholderVerticalAlign
@@ -70,6 +71,9 @@ import androidx.navigation.NavDirections
 import com.example.campus360.R
 import com.example.campus360.domain.graph.Edge
 import com.example.campus360.domain.graph.GraphQuery
+import com.example.campus360.domain.history.HistoryItem
+import com.example.campus360.domain.history.HistoryQuery
+import com.example.campus360.domain.history.HistoryQuery.addHistoryItem
 import kotlin.math.sign
 
 @Composable
@@ -82,8 +86,6 @@ fun NavigationScreen(
         toLocationName = destination
     )?.plus(null) // Add null for last step
     var counter by remember { mutableIntStateOf(0) }
-
-    // ADD: Save to history using HistoryQuery
 
     if (steps == null) {
         // Error screen
@@ -110,6 +112,19 @@ fun NavigationScreen(
         }
     }
     else {
+        // Add to history
+        addHistoryItem(
+            LocalContext.current,
+            HistoryItem(
+                fromLocation = start,
+                toLocation = destination,
+                pathTime = GraphQuery.getPathTime(
+                    edges = steps,
+                    startIndex = 0,
+                )
+            )
+        )
+
         // Navigation screen
 
         val currentStep = steps[counter]

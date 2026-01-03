@@ -49,7 +49,7 @@ fun HistoryItemCard(
         shape = RoundedCornerShape(8.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .height(76.dp)
+            .height(80.dp)
             .border(1.dp, color = MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(8.dp))
     ) {
         Row(

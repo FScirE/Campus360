@@ -1,5 +1,6 @@
 package com.example.campus360.ui
 
+import android.widget.Toast
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
@@ -53,7 +55,11 @@ fun RoomItemCard(
         modifier = Modifier
             .fillMaxWidth()
             .height(72.dp)
-            .border(1.dp, color = MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(8.dp))
+            .border(
+                1.dp,
+                color = MaterialTheme.colorScheme.primary,
+                shape = RoundedCornerShape(8.dp)
+            )
             .testTag(testTag)
     ) {
         Row(
@@ -108,11 +114,14 @@ fun RoomItemCard(
                 }
 
                 if (isRoom) { // Open schedule button for rooms
+                    val context = LocalContext.current
                     IconButton(
                         onClick = {
                             val url = QRUrlsDataQuery.getUrl(roomName)
                             if (url != null)
                                 uriHandler.openUri(url)
+                            else
+                                Toast.makeText(context, "No schedule found!", Toast.LENGTH_SHORT).show()
                         },
                         colors = IconButtonDefaults.iconButtonColors(
                             containerColor = Color.Transparent

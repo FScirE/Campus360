@@ -1,5 +1,7 @@
 package com.example.campus360.domain.history
 
+import android.content.Context
+import androidx.compose.ui.platform.LocalContext
 import com.example.campus360.data.History
 
 object HistoryQuery {
@@ -7,8 +9,12 @@ object HistoryQuery {
         return History.getHistory()
     }
 
-    fun addHistoryItem(item: HistoryItem) {
-        val newHistory = History.getHistory().plus(item)
-        History.write(newHistory)
+    fun addHistoryItem(context: Context, item: HistoryItem) {
+        val history = History.getHistory().filter {
+            !it.fromLocation.equals(item.fromLocation, ignoreCase = true) &&
+            !it.toLocation.equals(item.toLocation, ignoreCase = true)
+        } // No duplicates
+        val newHistory = history.plus(item)
+        History.setHistory(context, newHistory)
     }
 }
