@@ -80,4 +80,6 @@ dependencies {
     implementation ("androidx.lifecycle:lifecycle-viewmodel-compose:2.6.1")
 
     testImplementation("io.mockk:mockk:1.14.7")
+
+    androidTestImplementation("androidx.test.uiautomator:uiautomator:2.4.0-alpha05")
 }

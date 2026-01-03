@@ -13,6 +13,10 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.By
+import androidx.test.uiautomator.UiDevice
+import androidx.test.uiautomator.UiSelector
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -128,20 +132,24 @@ class SetRoomScreenTests {
 
     }
 
-    // Qr scanner (look more into later)
+    // Qr scanner (very flimsy test)
 
     @Test
     fun setRoomScreen_qrScannerPermission() {
         composeTestRule.onNodeWithText("Scan QR Code").performClick()
-        // check for alert
-        if(composeTestRule.onNodeWithText("Only this time" , useUnmergedTree = true).isDisplayed()) {
-            composeTestRule.onNodeWithText("Only this time" , useUnmergedTree = true).performClick()
-        }
+
+        // check for permission dialog
+        val device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+        val acceptButton = device.findObjects(By.clickable(true)).first()
+        acceptButton.click()
 
         // cancel
         composeTestRule.onNodeWithText("Cancel").assertExists()
         composeTestRule.onNodeWithText("Cancel").performClick()
-        composeTestRule.onNodeWithText("Where Are You?").assertExists()
-    }
+        composeTestRule.onNodeWithText("Where are you?").assertExists()
 
+        // does not ask second time
+        composeTestRule.onNodeWithText("Scan QR Code").performClick()
+        composeTestRule.onNodeWithText("Cancel").assertExists()
+    }
 }
