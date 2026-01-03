@@ -62,7 +62,7 @@ class SearchScreenTests {
         composeTestRule.onNodeWithText("Search for a room...").performClick()
         composeTestRule.onNodeWithText("Search for a room...").performTextInput("Multisalen")
         composeTestRule.onNodeWithTag("searchField").performImeAction()
-        composeTestRule.onNodeWithText("Where Are You?").assertExists()
+        composeTestRule.onNodeWithText("Where are you?").assertExists()
         composeTestRule.onNodeWithText("Multisalen").assertExists()
     }
 
