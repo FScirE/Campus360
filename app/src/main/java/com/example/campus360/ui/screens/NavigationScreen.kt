@@ -105,7 +105,7 @@ fun NavigationScreen(
             Spacer(modifier = Modifier.height(24.dp))
 
             Text(
-                text = "Navigation Failed",
+                text = "Navigation failed",
                 color = MaterialTheme.colorScheme.onSurface,
                 style = MaterialTheme.typography.titleMedium
             )
