@@ -9,7 +9,7 @@ object LocationsDataQuery {
 
     fun getPOIs(): List<Location> {
         return LocationsData.getLocations().filter {
-            it.type != LocationType.ROOM
+            it.type != LocationType.ROOM && it.type != LocationType.GROUP_ROOM
         }
     }
 
