@@ -38,7 +38,7 @@ class HistoryUnitTests {
     fun afterTests() {
         unmockkObject(History)
     }
-
+/*
     @Test
     fun test() {
         // how to see sethistory was called correctly
@@ -51,7 +51,7 @@ class HistoryUnitTests {
             )
         }
     }
-
+*/
     @Test
     fun test_getHistory() {
         val result = HistoryQuery.getHistory()

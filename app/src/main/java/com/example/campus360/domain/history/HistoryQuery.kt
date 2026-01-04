@@ -11,8 +11,8 @@ object HistoryQuery {
 
     fun addHistoryItem(context: Context, item: HistoryItem) {
         val history = History.getHistory().filter {
-            !it.fromLocation.equals(item.fromLocation, ignoreCase = true) &&
-            !it.toLocation.equals(item.toLocation, ignoreCase = true)
+            !(it.fromLocation.equals(item.fromLocation, ignoreCase = true) &&
+            it.toLocation.equals(item.toLocation, ignoreCase = true))
         } // No duplicates
         val newHistory = history.plus(item)
         History.setHistory(context, newHistory)
