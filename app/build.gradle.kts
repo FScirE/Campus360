@@ -18,6 +18,7 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunnerArguments["clearPackageData"] = "true"
     }
 
     buildTypes {
@@ -77,4 +78,8 @@ dependencies {
     implementation ("androidx.camera:camera-view:1.5.2")
 
     implementation ("androidx.lifecycle:lifecycle-viewmodel-compose:2.6.1")
+
+    testImplementation("io.mockk:mockk:1.14.7")
+
+    androidTestImplementation("androidx.test.uiautomator:uiautomator:2.4.0-alpha05")
 }

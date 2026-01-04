@@ -42,6 +42,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntSize
@@ -188,7 +189,8 @@ fun OverviewScreen(
                     floor = it.floor,
                     isRoom = it.type == LocationType.ROOM,
                     icon = it.type.icon,
-                    onClick = { navigateCallback(it) }
+                    onClick = { navigateCallback(it) },
+                    testTag = "overviewRoom_${it.name}"
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))
@@ -209,7 +211,8 @@ fun BuildingButton(label: String, offset: Offset, scale: Float, onclick: () -> U
                 y = (offset.y - size / 2).dp
             )
             .size(size.dp)
-            .scale(1 / scale),
+            .scale(1 / scale)
+            .testTag("buildingButton_$label"),
         shape = CircleShape,
         contentPadding = PaddingValues(0.dp),
         colors = ButtonDefaults.buttonColors(

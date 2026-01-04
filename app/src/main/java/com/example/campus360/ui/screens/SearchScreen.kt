@@ -26,6 +26,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
@@ -90,7 +91,9 @@ fun HeaderSection(
                 imageVector = Icons.Default.LocationOn,
                 contentDescription = "Campus360 logo",
                 tint = MaterialTheme.colorScheme.onPrimary,
-                modifier = Modifier.size(32.dp)
+                modifier = Modifier
+                    .size(32.dp)
+                    .testTag("logo")
             )
 
             Spacer(Modifier.height(4.dp))
@@ -191,7 +194,8 @@ fun PopularSection(
                     floor = it.floor,
                     isRoom = it.type == LocationType.ROOM,
                     icon = it.type.icon,
-                    onClick = { navigateCallback(it) }
+                    onClick = { navigateCallback(it) },
+                    testTag = "popularRoom_${it.name}"
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))

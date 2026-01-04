@@ -87,11 +87,10 @@ object GraphQuery {
         return path
     }
 
-    fun getPathTime(edges: List<Edge?>, startIndex: Int = 0): String {
+    fun getPathTime(edges: List<Edge?>, startIndex: Int = 0, timePerWeight: Int = 15): String {
         var time = 0
-        val timePerWeight = 15
 
-        val subEdges = edges.subList(startIndex, edges.count() - 1)
+        val subEdges = edges.subList(startIndex, edges.count())
         subEdges.forEach { time += (it?.weight ?: 0) * timePerWeight }
 
         val minutes = time / 60
@@ -102,6 +101,8 @@ object GraphQuery {
                 (if (minutes > 0) "${minutes}m " else "") +
                 (if (seconds > 0) "${seconds}s" else "")
             ).trim()
+        else if (edges.count() > 0)
+            return "fast"
         return ""
     }
 }
