@@ -111,7 +111,7 @@ fun MainScreen() {
                 val locationString = it.arguments?.getString("location")
                 if (locationString != null) {
                     SetRoomScreen(locationString) { room ->
-                        startNavigation(navController, locationString, room.name)
+                        startNavigation(navController, room.name, locationString)
                     }
                 }
             }
@@ -152,6 +152,7 @@ fun TopBar(navController: NavController, currentRoute: String?) { // Topbar from
         },
         navigationIcon = {
             IconButton(
+                modifier = Modifier.testTag("topBack"),
                 onClick = {
                     navController.navigateUp()
                 }
@@ -182,5 +183,5 @@ fun startSetRoom(navController: NavHostController, locationString: String) {
 fun startNavigation(navController: NavController, startString: String, goalString: String) {
     val encodedGoal = Uri.encode(goalString)
     val encodedStart = Uri.encode(startString)
-    navController.navigate("${Screens.NAVIGATION}/$goalString/$startString")
+    navController.navigate("${Screens.NAVIGATION}/$encodedGoal/$encodedStart")
 }

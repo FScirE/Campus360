@@ -9,7 +9,7 @@ object LocationsDataQuery {
 
     fun getPOIs(): List<Location> {
         return LocationsData.getLocations().filter {
-            it.type != LocationType.ROOM
+            it.type != LocationType.ROOM && it.type != LocationType.GROUP_ROOM
         }
     }
 
@@ -32,7 +32,7 @@ object LocationsDataQuery {
 
     fun getLocation(
         name: String
-    ): Location {
-        return LocationsData.getLocations().first { it.name == name }
+    ): Location? {
+        return LocationsData.getLocations().find { it.name.equals(name, ignoreCase = true) }
     }
 }

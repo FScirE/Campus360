@@ -37,6 +37,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.campus360.domain.location.LocationType
 
@@ -105,7 +106,8 @@ fun FiltersPopup(
                             typeExpanded = false
                         },
                         options = listOf(null) + LocationType.entries.toList(),
-                        toString = { return@FilterDropdown it?.text ?: "Any" }
+                        toString = { return@FilterDropdown it?.text ?: "Any" },
+                        testTag = "filterType"
                     )
 
                     Spacer(modifier = Modifier.height(8.dp))
@@ -122,7 +124,8 @@ fun FiltersPopup(
                             houseExpanded = false
                         },
                         options = listOf(null, 'A', 'B', 'C', 'D', 'G', 'H', 'J'),
-                        toString = { return@FilterDropdown it?.toString() ?: "Any" }
+                        toString = { return@FilterDropdown it?.toString() ?: "Any" },
+                        testTag = "filterHouse"
                     )
 
                     Spacer(modifier = Modifier.height(8.dp))
@@ -139,7 +142,9 @@ fun FiltersPopup(
                             floorExpanded = false
                         },
                         options = listOf(null, 1, 2, 3, 4, 5),
-                        toString = { return@FilterDropdown it?.toString() ?: "Any" }
+                        toString = { return@FilterDropdown it?.toString() ?: "Any" },
+                        testTag = "filterFloor"
+
                     )
 
                     Spacer(modifier = Modifier.height(24.dp))
@@ -189,7 +194,8 @@ fun <T> FilterDropdown(
     options: List<T>,
     onDropdownItemClick: (T) -> Unit,
     toString: (T) -> String,
-    widthFraction: Float = 0.8f
+    widthFraction: Float = 0.8f,
+    testTag: String
 ) {
     Text(
         text = label,
@@ -215,7 +221,8 @@ fun <T> FilterDropdown(
             modifier = Modifier
                 .menuAnchor(MenuAnchorType.PrimaryNotEditable)
                 .fillMaxWidth()
-                .padding(bottom = 2.dp),
+                .padding(bottom = 2.dp)
+                .testTag(testTag),
             colors = TextFieldDefaults.colors(
                 focusedContainerColor = MaterialTheme.colorScheme.surface,
                 unfocusedContainerColor = MaterialTheme.colorScheme.surface,
@@ -240,7 +247,8 @@ fun <T> FilterDropdown(
                     onClick = { onDropdownItemClick(it) },
                     colors = MenuDefaults.itemColors(
                         textColor = MaterialTheme.colorScheme.onSurface
-                    )
+                    ),
+                    modifier = Modifier.testTag("dropdownItem_${toString(it)}")
                 )
 
                 if (options.last() != it) {

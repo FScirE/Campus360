@@ -60,6 +60,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.Placeholder
@@ -104,7 +105,7 @@ fun NavigationScreen(
             Spacer(modifier = Modifier.height(24.dp))
 
             Text(
-                text = "Navigation Failed",
+                text = "Navigation failed",
                 color = MaterialTheme.colorScheme.onSurface,
                 style = MaterialTheme.typography.titleMedium
             )
@@ -202,7 +203,7 @@ fun CurrentStep(
             )
 
             val timeRemaining = GraphQuery.getPathTime(steps, currentStep)
-            if (timeRemaining != "") {
+            if (currentStep < steps.size - 1) {
                 Text(
                     buildAnnotatedString {
                         appendInlineContent("clock")
@@ -259,7 +260,8 @@ fun VisualNavigation(
                         drag = dragAmount
                     }
                 )
-            },
+            }
+            .testTag("nav"),
         verticalArrangement = Arrangement.SpaceBetween,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {

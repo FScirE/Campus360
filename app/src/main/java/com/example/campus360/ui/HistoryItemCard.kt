@@ -119,7 +119,7 @@ fun HistoryItemCard(
                             )
                         }
                     ),
-                    color = MaterialTheme.colorScheme.onPrimary,
+                    color = MaterialTheme.colorScheme.onSurface,
                     style = MaterialTheme.typography.labelMedium
                 )
             }
