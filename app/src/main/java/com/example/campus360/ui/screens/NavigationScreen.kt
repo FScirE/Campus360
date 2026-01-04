@@ -221,7 +221,7 @@ fun CurrentStep(
                             Icon(
                                 Icons.Default.Timer,
                                 contentDescription = "Estimated time remaining",
-                                tint = MaterialTheme.colorScheme.onSurface
+                                tint = MaterialTheme.colorScheme.onPrimary
                             )
                         }
                     ),
