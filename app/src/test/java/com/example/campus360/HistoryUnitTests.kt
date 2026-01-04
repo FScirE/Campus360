@@ -18,7 +18,7 @@ import org.junit.Test
 import org.junit.Assert.*
 
 class HistoryUnitTests {
-    val mockHistoryList = listOf<HistoryItem>(
+    val mockHistoryList = listOf(
         // mock items
         HistoryItem("Library", "Multisalen", "2m 15s"),
         HistoryItem("G321", "Student Cafeteria", "2m 30s"),
@@ -38,20 +38,7 @@ class HistoryUnitTests {
     fun afterTests() {
         unmockkObject(History)
     }
-/*
-    @Test
-    fun test() {
-        // how to see sethistory was called correctly
-        verify {
-            History.setHistory(
-                any(),
-                match { list ->
-                    true
-                }
-            )
-        }
-    }
-*/
+
     @Test
     fun test_getHistory() {
         val result = HistoryQuery.getHistory()

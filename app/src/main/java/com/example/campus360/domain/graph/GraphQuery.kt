@@ -101,6 +101,8 @@ object GraphQuery {
                 (if (minutes > 0) "${minutes}m " else "") +
                 (if (seconds > 0) "${seconds}s" else "")
             ).trim()
+        else if (edges.count() > 0)
+            return "fast"
         return ""
     }
 }

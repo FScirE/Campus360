@@ -62,6 +62,12 @@ class GraphUnitTests {
     }
 
     @Test
+    fun test_getPathEmpty() {
+        val result = GraphQuery.getPathTime(emptyList())
+        assertEquals("", result)
+    }
+
+    @Test
     fun test_getPathTime() {
         val path = listOf(
             mockEdges[6],
@@ -122,7 +128,7 @@ class GraphUnitTests {
             7,
             11
         )
-        assertEquals("", resultOnlyNull)
+        assertEquals("fast", resultOnlyNull)
     }
 
     @Test

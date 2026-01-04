@@ -203,7 +203,7 @@ fun CurrentStep(
             )
 
             val timeRemaining = GraphQuery.getPathTime(steps, currentStep)
-            if (timeRemaining != "") {
+            if (currentStep < steps.size - 1) {
                 Text(
                     buildAnnotatedString {
                         appendInlineContent("clock")
